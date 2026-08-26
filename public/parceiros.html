@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clube de Benefícios | JRPV BRASIL</title>
+<meta name="description" content="Rede de parceiros da JRPV BRASIL. Vantagens e benefícios exclusivos para associados em Itabaiana, Lagarto e Arapiraca." />
+<link rel="icon" href="/assets/images/logo.png" />
+<style>
+  :root{
+    --azul-50:#E6F0FF; --azul-100:#CCE0FF; --azul-500:#0066FF;
+    --azul-600:#0052CC; --azul-700:#003D99; --azul-900:#002966;
+    --cinza-50:#F9FAFB; --cinza-100:#F3F4F6; --cinza-200:#E5E7EB;
+    --cinza-400:#9CA3AF; --cinza-500:#6B7280; --cinza-600:#4B5563; --cinza-800:#1F2937;
+    --verde:#059669; --zap:#25D366;
+    --raio:.75rem;
+    --fonte:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--fonte);color:var(--cinza-800);background:#fff;-webkit-font-smoothing:antialiased}
+  body.travado{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1200px;margin:0 auto;padding:0 1rem}
+  :focus-visible{outline:2px solid var(--azul-600);outline-offset:2px}
+
+  /* ---------- cabeçalho (mesmo padrão do site) ---------- */
+  header{background:#fff;box-shadow:0 10px 15px -3px rgb(0 0 0/.1);border-bottom:1px solid var(--cinza-200);position:sticky;top:0;z-index:60}
+  .head-in{display:flex;align-items:center;justify-content:space-between;height:5rem;gap:1rem}
+  .marca{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+  .marca img{height:3rem;width:auto}
+  .marca-txt{display:flex;flex-direction:column;line-height:1}
+  .marca-txt b{font-size:1rem;font-weight:700}
+  .marca-txt b span{color:var(--azul-600)}
+  .marca-txt small{font-size:10px;color:var(--cinza-500);letter-spacing:.04em;margin-top:2px}
+  nav.principal{display:none;gap:.25rem;align-items:center}
+  nav.principal a{padding:.5rem .75rem;border-radius:.5rem;font-weight:500;font-size:.875rem;color:#374151;white-space:nowrap;transition:.2s}
+  nav.principal a:hover{color:var(--azul-600);background:var(--azul-50)}
+  nav.principal a.ativo{color:var(--azul-600);background:var(--azul-50);border-bottom:2px solid var(--azul-600)}
+  .head-acoes{display:none;gap:.75rem;align-items:center}
+  .btn-linha{padding:.5rem 1rem;font-size:.875rem;font-weight:500;color:var(--azul-600);border:1px solid var(--azul-600);border-radius:.5rem;transition:.2s}
+  .btn-linha:hover{background:var(--azul-50)}
+  .btn-cheio{background:var(--azul-600);color:#fff;padding:.5rem 1.25rem;border-radius:.5rem;font-weight:600;text-transform:uppercase;font-size:.875rem;border:0;cursor:pointer;box-shadow:0 10px 15px -3px rgb(0 82 204/.3);transition:.2s;font-family:inherit}
+  .btn-cheio:hover{background:var(--azul-700)}
+  @media(min-width:1024px){nav.principal{display:flex}.head-acoes{display:flex}}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(135deg,var(--azul-700) 0%,var(--azul-600) 55%,var(--azul-500) 100%);color:#fff;padding:3.25rem 0 2.75rem;text-align:center}
+  .selo{display:inline-block;background:rgb(255 255 255/.15);border:1px solid rgb(255 255 255/.28);padding:.35rem .9rem;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:1rem}
+  .hero h1{font-size:clamp(1.85rem,5vw,2.9rem);font-weight:800;line-height:1.1;margin-bottom:.85rem;text-wrap:balance}
+  .hero p{font-size:1.02rem;max-width:620px;margin:0 auto;opacity:.93;line-height:1.6}
+  .hero-nums{display:flex;justify-content:center;gap:2.5rem;margin-top:2rem;flex-wrap:wrap}
+  .hero-nums strong{display:block;font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+  .hero-nums span{font-size:.78rem;opacity:.85}
+
+  /* ---------- barra de filtros ---------- */
+  .barra{position:sticky;top:5rem;z-index:50;background:rgb(255 255 255/.94);backdrop-filter:blur(8px);
+         border-bottom:1px solid var(--cinza-200);padding:1.25rem 0 1rem}
+  .busca{position:relative;max-width:520px;margin:0 auto 1.1rem}
+  .busca input{width:100%;padding:.8rem 1rem .8rem 2.7rem;border:1px solid var(--cinza-200);border-radius:var(--raio);font-size:.95rem;font-family:inherit;outline:0;transition:.2s;background:#fff}
+  .busca input:focus{border-color:var(--azul-600);box-shadow:0 0 0 3px var(--azul-50)}
+  .busca svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--cinza-400)}
+  .grupo-filtro{display:flex;align-items:center;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:.65rem}
+  .grupo-filtro > .rotulo{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--cinza-400);flex-shrink:0}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .chips button{padding:.42rem .85rem;border:1px solid var(--cinza-200);background:#fff;border-radius:999px;font-family:inherit;font-size:.82rem;font-weight:500;color:var(--cinza-600);cursor:pointer;transition:.15s;white-space:nowrap}
+  .chips button:hover{border-color:var(--azul-600);color:var(--azul-600)}
+  .chips button.ativo{background:var(--azul-600);border-color:var(--azul-600);color:#fff;font-weight:600}
+  .chips.cidades button.ativo{background:var(--azul-900);border-color:var(--azul-900)}
+  .chips button .qtd{opacity:.6;font-size:.75em;margin-left:.3em;font-variant-numeric:tabular-nums}
+  .chips button.ativo .qtd{opacity:.75}
+  .contagem{text-align:center;font-size:.82rem;color:var(--cinza-400);margin-top:.9rem}
+  .contagem button{background:0;border:0;font-family:inherit;font-size:inherit;color:var(--azul-600);
+                   font-weight:600;cursor:pointer;text-decoration:underline;margin-left:.4rem}
+
+  /* ---------- seções por cidade ---------- */
+  .resultados{padding:2rem 0 3rem;display:flex;flex-direction:column;gap:2.5rem}
+  .cidade-cab{display:flex;align-items:baseline;gap:.7rem;margin-bottom:1.1rem;padding-bottom:.6rem;border-bottom:2px solid var(--azul-50)}
+  .cidade-cab h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+  .cidade-cab span{font-size:.8rem;color:var(--cinza-400);font-variant-numeric:tabular-nums}
+
+  /* ---------- cards ---------- */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+  .card{border:1px solid var(--cinza-200);border-radius:var(--raio);overflow:hidden;background:#fff;
+        display:flex;flex-direction:column;cursor:pointer;
+        transition:transform .18s,box-shadow .18s,border-color .18s}
+  .card:hover{box-shadow:0 14px 28px -12px rgb(0 0 0/.22);transform:translateY(-3px);border-color:var(--azul-100)}
+  .card-topo{height:150px;display:flex;align-items:center;justify-content:center;position:relative;
+             overflow:hidden;background:linear-gradient(135deg,#EFF4FC,#DFE9F7)}
+
+  /* marca d'água do ramo — o que aparece enquanto não tem foto de capa */
+  .marca-agua{position:absolute;right:-6%;bottom:-16%;width:56%;height:auto;
+              color:var(--azul-600);opacity:.11;z-index:0}
+
+  /* foto de capa do estabelecimento; some sozinha se o arquivo não existir */
+  .capa-wrap{position:absolute;inset:0;overflow:hidden;z-index:1}
+  .capa-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  /* o escurecido só entra quando a foto realmente carregou */
+  .capa-wrap.ok::after{content:"";position:absolute;inset:0;
+                       background:linear-gradient(180deg,rgb(0 0 0/.12),rgb(0 0 0/.38))}
+
+  /* selo da logo — mesma proporção do cartão do app (3:2 deitado) */
+  .selo-logo{position:relative;z-index:2;width:132px;height:90px;border-radius:.85rem;
+             display:flex;align-items:center;justify-content:center;overflow:hidden;
+             box-shadow:0 6px 18px rgb(0 0 0/.28)}
+  .selo-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .sigla{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .card-corpo{padding:.95rem 1rem;display:flex;flex-direction:column;gap:.35rem;flex:1;border-top:1px solid var(--cinza-200)}
+  .card-cat{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--azul-600)}
+  .card-corpo h3{font-size:.98rem;font-weight:700;line-height:1.3;text-wrap:balance}
+  .card-resumo{font-size:.83rem;color:var(--cinza-600);line-height:1.45}
+  .card-local{font-size:.76rem;color:var(--cinza-400);margin-top:auto;padding-top:.4rem}
+  .card-acoes{display:flex;gap:.5rem;padding:0 1rem 1rem}
+  .card-acoes a{flex:1;text-align:center;font-size:.79rem;font-weight:600;padding:.5rem;border-radius:.5rem;transition:.15s}
+  .zap{background:var(--zap);color:#fff}
+  .zap:hover{background:#1da851}
+  .mapa{background:var(--azul-50);color:var(--azul-600)}
+  .mapa:hover{background:var(--azul-100)}
+  .vazio{text-align:center;padding:3.5rem 1rem;color:var(--cinza-400);line-height:1.7}
+
+  /* ---------- ficha do parceiro ---------- */
+  .fundo{position:fixed;inset:0;background:rgb(0 20 50/.55);backdrop-filter:blur(3px);z-index:100;
+         display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;pointer-events:none;transition:opacity .2s}
+  .fundo.aberto{opacity:1;pointer-events:auto}
+  .ficha{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
+         border-radius:1rem 1rem 0 0;transform:translateY(24px);transition:transform .22s}
+  .fundo.aberto .ficha{transform:translateY(0)}
+  @media(min-width:640px){
+    .fundo{align-items:center;padding:1.5rem}
+    .ficha{border-radius:1rem;max-height:88vh}
+  }
+  .ficha-topo{height:165px;display:flex;align-items:center;justify-content:center;position:relative;
+              background:linear-gradient(135deg,#EFF4FC,#DFE9F7)}
+  .ficha-topo .selo-logo{width:186px;height:127px;transform:translateY(32px);border-radius:1rem}
+  .ficha-topo .sigla{font-size:2.3rem}
+  .ficha-topo .marca-agua{width:38%;right:4%;bottom:-8%}
+  .fechar{position:absolute;top:.75rem;right:.75rem;width:2.2rem;height:2.2rem;border-radius:999px;
+          border:0;background:rgb(255 255 255/.9);color:var(--cinza-800);font-size:1.4rem;line-height:1;
+          cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;
+          box-shadow:0 2px 8px rgb(0 0 0/.2)}
+  .fechar:hover{background:#fff}
+  .ficha-corpo{padding:2.7rem 1.35rem 1.6rem}
+  .ficha-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--azul-600)}
+  .ficha-corpo h2{font-size:1.5rem;font-weight:800;line-height:1.2;margin:.3rem 0 .15rem;text-wrap:balance}
+  .ficha-cidade{font-size:.85rem;color:var(--cinza-400)}
+  .ficha-aviso{background:var(--azul-50);border:1px solid var(--azul-100);color:var(--azul-700);
+               border-radius:.6rem;padding:.75rem .9rem;margin-top:1.1rem;
+               font-size:.85rem;line-height:1.55}
+  .ficha-desc{margin-top:1rem;font-size:.92rem;line-height:1.65;color:var(--cinza-600)}
+  .contatos{margin-top:1.35rem;border-top:1px solid var(--cinza-200)}
+  .contato{display:flex;align-items:flex-start;gap:.85rem;padding:.8rem 0;border-bottom:1px solid var(--cinza-200);font-size:.9rem}
+  .contato .icone{flex-shrink:0;width:1.4rem;color:var(--azul-600);display:flex;justify-content:center;padding-top:.1rem}
+  .contato .valor{line-height:1.45}
+  .contato small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cinza-400);font-weight:600;margin-bottom:.1rem}
+  a.contato:hover .valor{color:var(--azul-600);text-decoration:underline}
+  .ficha-acoes{display:flex;gap:.6rem;margin-top:1.35rem}
+  .ficha-acoes a{flex:1;text-align:center;padding:.85rem;border-radius:.6rem;font-weight:700;font-size:.92rem;transition:.15s}
+  .ficha-acoes .zap:hover{background:#1da851}
+  .ficha-acoes .principal{background:var(--azul-900);color:#fff}
+  .ficha-acoes .principal:hover{background:var(--azul-700)}
+
+  /* ---------- chamada final ---------- */
+  .cta{background:var(--cinza-50);border-top:1px solid var(--cinza-200);padding:3rem 0;text-align:center}
+  .cta h2{font-size:1.55rem;font-weight:800;margin-bottom:.6rem;text-wrap:balance}
+  .cta p{color:var(--cinza-600);max-width:520px;margin:0 auto 1.5rem;line-height:1.6}
+
+  footer{background:var(--azul-900);color:#fff;padding:2.5rem 0;text-align:center}
+  footer p{opacity:.8;font-size:.85rem;line-height:1.7}
+  footer .fone{font-size:1.25rem;font-weight:700;margin:.5rem 0;opacity:1}
+
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  @media(max-width:640px){
+    .barra{padding:1rem 0 .85rem}
+    .grupo-filtro{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;
+                  scrollbar-width:none;margin:0 -1rem .55rem;padding:0 1rem}
+    .grupo-filtro::-webkit-scrollbar{display:none}
+    .chips{flex-wrap:nowrap}
+    .grade{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.85rem}
+    .card-topo{height:112px}
+    .selo-logo{width:104px;height:71px}
+    .sigla{font-size:1.35rem}
+    .card-resumo{display:none}
+    .card-acoes{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     LISTA DE PARCEIROS — edite só este bloco para incluir/alterar parceiro.
+
+     nome      = nome que aparece no card e na ficha
+     categoria = agrupa nos filtros de ramo
+     cidade/uf = agrupa nas seções e nos filtros de cidade
+     descricao = texto que aparece na ficha ao clicar no card
+     telefone  = como está escrito, ex "(79) 99931-3901". "" esconde a linha.
+     whatsapp  = idem. "" esconde o botão de WhatsApp.
+     email     = "" esconde a linha.
+     endereco  = endereço completo. Vazio = o "Como chegar" busca por nome + cidade.
+     slug      = nome do arquivo das imagens (ver abaixo)
+     cor       = cor da marca, usada no selo enquanto a logo não chega.
+     claro     = true quando a cor é clara (aí a sigla fica escura).
+
+     IMAGENS — é só jogar os arquivos em  public/parceiros/  com estes nomes:
+
+       <slug>-capa.jpg   foto do estabelecimento (fundo do card). Ideal 800x450.
+       <slug>-logo.png   logo da empresa, de preferência com fundo transparente.
+
+     Ex: para o Shineray (slug "shineray"), os arquivos são
+         public/parceiros/shineray-capa.jpg  e  public/parceiros/shineray-logo.png
+
+     NÃO precisa editar nada aqui quando a imagem chegar — a página procura
+     sozinha. Se o arquivo não existir, ela cai no selo com a cor da marca.
+     ========================================================================== -->
+<script>
+const PARCEIROS = [
+  {nome:"Arena Sands", categoria:"Esporte", cidade:"Itabaiana", uf:"SE",
+   descricao:"Aproveite e jogue nas melhores quadras para curtir momentos inesquecíveis com seus amigos.",
+   telefone:"(79) 99931-3901", whatsapp:"(79) 99931-3901", email:"arenasands@gmail.com",
+   endereco:"Anísio Amâncio de Oliveira, 1336 - Av. Rinaldo Mota Santos - Itabaiana SE",
+   slug:"arena-sands", cor:"linear-gradient(135deg,#F97316,#C026D3)"},
+
+  {nome:"Bio Ervas Produtos Naturais", categoria:"Saúde", cidade:"Itabaiana", uf:"SE",
+   descricao:"Cuidar de você e da sua família ficou ainda mais vantajoso. Na Bio Ervas, você encontra a maior variedade de produtos naturais, chás, suplementos e alimentos a granel de Itabaiana, com descontos exclusivos.",
+   telefone:"(79) 99929-8691", whatsapp:"(79) 99944-7574", email:"bioervas10@hotmail.com",
+   endereco:"R. Augusto Maynard, 136 - Centro - Itabaiana SE",
+   slug:"bio-ervas", cor:"#1E4620"},
+
+  {nome:"Cactus Café", categoria:"Alimentícia", cidade:"Itabaiana", uf:"SE",
+   descricao:"O Cactus Café é uma charmosa cafeteria, espaço de arte e entretenimento localizada em Itabaiana, Sergipe. O local se destaca por combinar um ambiente aconchegante com detalhes inspirados na cultura nordestina, sendo muito elogiado pelo seu atendimento, cafés moídos na hora e um belo visual para apreciar o pôr do sol.",
+   telefone:"(79) 99932-8889", whatsapp:"(79) 99932-8889", email:"cactuscafe@gmail.com",
+   endereco:"Avenida José Aélio de Oliveira, 188 - Marianga - Itabaiana SE",
+   slug:"cactus-cafe", cor:"#F5F5F0", claro:true},
+
+  {nome:"Centro de Treinamento GH Fitness", categoria:"Saúde", cidade:"Itabaiana", uf:"SE",
+   descricao:"Venha para a Disneylândia de Itabaiana, a melhor e mais completa academia da cidade!",
+   telefone:"(79) 99810-3862", whatsapp:"(79) 99810-3862", email:"ghfitness@gmail.com",
+   endereco:"Rua Vinte e Oito de Agosto, 1376 - Marianga - Itabaiana SE",
+   slug:"gh-fitness", cor:"#1C1C1C"},
+
+  {nome:"Clériston Andrade Instrutor de Trânsito", categoria:"Prestadores de serviços", cidade:"Lagarto", uf:"SE",
+   descricao:"Clériston Andrade é instrutor de trânsito credenciado pelo Detran/SE, conhecido pela atuação na região de Lagarto, especialmente no povoado Colônia Treze. Trabalha na formação, atualização e reciclagem de condutores, com metodologia voltada para a superação de medos e inseguranças ao volante. Associado JRPV tem benefícios exclusivos na matrícula, aulas práticas e adição de categorias.",
+   telefone:"(79) 99802-9845", whatsapp:"(79) 99802-9845", email:"nctcolonia13@gmail.com",
+   endereco:"",
+   slug:"cleriston-andrade", cor:"#111111"},
+
+  {nome:"Clínica Luane Luizi", categoria:"Saúde", cidade:"Itabaiana", uf:"SE",
+   descricao:"Fisioterapia ortopédica e pilates. Reabilitação e movimento sem dor, para idosos, gestantes, atletas e pós-cirúrgico.",
+   telefone:"(79) 99686-8132", whatsapp:"(79) 99686-8132", email:"clinicaluaneluizi@gmail.com",
+   endereco:"Avenida Construtor Manoel Cosme dos Santos, 950 - Marianga - Itabaiana SE",
+   slug:"clinica-luane-luizi", cor:"#B08D77"},
+
+  {nome:"Criative Personalizados+", categoria:"Prestadores de serviços", cidade:"Itabaiana", uf:"SE",
+   descricao:"Transformamos ideias, momentos e celebrações em experiências únicas através de personalizados criados com carinho, criatividade e atenção aos detalhes. Porque cada ocasião especial merece ser lembrada de forma inesquecível.",
+   telefone:"(79) 99992-8563", whatsapp:"(79) 99992-8563", email:"criativepersonalizadosmais@gmail.com",
+   endereco:"Rua Percílio Andrade, 1132 - Sala 02 - Centro - Itabaiana SE",
+   slug:"criative-personalizados", cor:"#0A0A0A"},
+
+  {nome:"Farmácia Mais Saúde", categoria:"Saúde", cidade:"Itabaiana", uf:"SE",
+   descricao:"Tudo o que você precisa para viver com Mais Saúde. Economia real, amplo estoque de medicamentos e uma linha completa de higiene e beleza em um só lugar, com atendimento rápido e especializado. Tem entrega: você recebe o pedido no conforto de casa.",
+   telefone:"(79) 99953-5408", whatsapp:"(79) 99953-5408", email:"farmaciamaissaude@gmail.com",
+   endereco:"Avenida João Teixeira, 796 - Rotary Club - Itabaiana SE",
+   slug:"farmacia-mais-saude", cor:"#0B57D0"},
+
+  {nome:"I.R. Performance", categoria:"Esporte", cidade:"Lagarto", uf:"SE",
+   descricao:"Foco em conectar pessoas por meio do exercício físico, motivando alunos a melhorarem sua qualidade de vida e desempenho.",
+   telefone:"(79) 99929-1056", whatsapp:"(79) 99929-1056", email:"irperformance@gmail.com",
+   endereco:"Av. Santo Antônio, 233 - Centro - Lagarto SE",
+   slug:"ir-performance", cor:"#E3B50B", claro:true},
+
+  {nome:"Italo Tattoo", categoria:"Tatuagem", cidade:"Itabaiana", uf:"SE",
+   descricao:"A melhor experiência em tatuagem e piercing de Itabaiana.",
+   telefone:"(79) 99603-6605", whatsapp:"(79) 99603-6605", email:"studioestrelanegra@gmail.com",
+   endereco:"Rua Vinte e Oito de Agosto, 292 a 364 - Studio Estrela - Itabaiana SE",
+   slug:"italo-tattoo", cor:"#0D0D0D"},
+
+  {nome:"Mega Ótica", categoria:"Saúde", cidade:"Lagarto", uf:"SE",
+   descricao:"A Mega Ótica fica no centro de Lagarto e atende de segunda a sábado. A loja trabalha com óculos de grau, óculos de sol e esportivos de diversas marcas, com armações variadas.",
+   telefone:"", whatsapp:"(79) 99633-3551", email:"megaotica@gmail.com",
+   endereco:"R. Dr. Laudelino Freire, 342 - Centro - Lagarto SE",
+   slug:"mega-otica", cor:"#4EC5CE"},
+
+  {nome:"Olhar+ Ótica", categoria:"Saúde", cidade:"Itabaiana", uf:"SE",
+   descricao:"A Ótica Olhar Mais oferece soluções completas em saúde visual e estilo. Especializada em óculos de grau e de sol, une qualidade, tecnologia em lentes e consultoria de imagem.",
+   telefone:"(79) 99608-8680", whatsapp:"(79) 99608-8680", email:"olharmaisotica@gmail.com",
+   endereco:"Rua Francisco Santos, 129 - Centro - Itabaiana SE",
+   slug:"olhar-mais-otica", cor:"#FFFFFF", claro:true},
+
+  {nome:"Powpix", categoria:"Negócios", cidade:"Itabaiana", uf:"SE",
+   descricao:"Mais do que uma maquininha, uma parceira para o crescimento do seu negócio. A PowPix oferece taxas diferenciadas, agilidade nas transações e soluções pensadas para aumentar seus resultados e reduzir seus custos.",
+   telefone:"(79) 99992-8569", whatsapp:"(79) 99992-8569", email:"powpix@gmail.com",
+   endereco:"Rua Percílio Andrade, 1136 - Centro - Itabaiana SE",
+   slug:"powpix", cor:"#6B21A8"},
+
+  {nome:"Prevenir Plano Funeral", categoria:"Prestadores de serviços", cidade:"Itabaiana", uf:"SE",
+   descricao:"Excelência em serviços funerários. O objetivo é dar às famílias tudo o que precisam para tornar esse momento o mais afável e digno possível, com suporte que vai além das questões burocráticas — cuidando de cada detalhe com respeito, empatia e sensibilidade.",
+   telefone:"(79) 99816-2422", whatsapp:"(79) 99816-2422", email:"prevenirplanofuneral@gmail.com",
+   endereco:"Avenida Doutor Luiz Magalhães, 1311 - Marianga - Itabaiana SE",
+   slug:"prevenir-plano-funeral", cor:"#0A0A0A"},
+
+  {nome:"Shineray", categoria:"Concessionária de Motos", cidade:"Itabaiana", uf:"SE",
+   descricao:"Concessionária oficial Shineray em Itabaiana. Se você procura uma loja ou autorizada da marca na cidade, é aqui.",
+   telefone:"(79) 99970-9880", whatsapp:"(79) 99970-9880", email:"grupoprimemotos@gmail.com",
+   endereco:"Avenida Doutor Luiz Magalhães, 01 - Centro - Itabaiana SE",
+   slug:"shineray", cor:"#FFFFFF", claro:true},
+
+  {nome:"Sorriso MV", categoria:"Saúde", cidade:"Itabaiana", uf:"SE",
+   descricao:"A Clínica Sorriso MV oferece uma linha completa de serviços odontológicos, unindo tecnologia moderna a um atendimento humanizado para garantir a saúde, a funcionalidade e a estética do seu sorriso.",
+   telefone:"(79) 99922-7103", whatsapp:"(79) 99922-7103", email:"clinicasorrisomv@gmail.com",
+   endereco:"Praça João Pessoa, 392 - Centro - Itabaiana SE",
+   slug:"sorriso-mv", cor:"#E6E8E3", claro:true},
+
+  {nome:"Team NJR - Arena Sands", categoria:"Esporte", cidade:"Itabaiana", uf:"SE",
+   descricao:"Quer transformar seus resultados? Conheça a metodologia exclusiva e faça parte de uma experiência única de evolução. Descubra o poder de ser Team NJr.",
+   telefone:"(79) 99931-3901", whatsapp:"(79) 99931-3901", email:"teamnjr@gmail.com",
+   endereco:"",
+   slug:"team-njr", cor:"#FFFFFF", claro:true},
+
+  {nome:"i9 Motos", categoria:"Prestadores de serviços", cidade:"Arapiraca", uf:"AL",
+   descricao:"A i9 Motos é uma oficina e autopeças multimarcas em Arapiraca, especializada em motos de média e baixa cilindrada e reconhecida como Garagem Motul.",
+   telefone:"(82) 99945-1556", whatsapp:"(82) 99945-1556", email:"i9motos@gmail.com",
+   endereco:"Rua José Honório, 2169 - Baixa Grande - Arapiraca AL",
+   slug:"i9-motos", cor:"#00E000", claro:true}
+];
+</script>
+
+<header>
+  <div class="container head-in">
+    <a class="marca" href="/">
+      <img src="/assets/images/logo.png" alt="JRPV BRASIL" onerror="this.style.display='none'">
+      <span class="marca-txt"><b>JRPV <span>BRASIL</span></b><small>PROTEÇÃO PATRIMONIAL</small></span>
+    </a>
+    <nav class="principal">
+      <a href="/sobre">Sobre</a>
+      <a href="/servicos">Serviços</a>
+      <a href="/contatos">Contatos</a>
+      <a href="/parceiros" class="ativo">Clube de Benefícios</a>
+      <a href="/seja-nosso-parceiro">Seja Nosso Parceiro</a>
+      <a href="/regulamento">Regulamento</a>
+    </nav>
+    <div class="head-acoes">
+      <a class="btn-linha" href="/consulta-boletos">Consulta de Boletos</a>
+      <button class="btn-cheio" onclick="location.href='/contatos'">Faça uma Cotação</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="selo">Exclusivo para associados</span>
+    <h1>Clube de Benefícios JRPV</h1>
+    <p>Ser associado JRPV vale muito mais do que proteção veicular. Apresente sua carteirinha
+       na rede de parceiros e economize perto de casa.</p>
+    <div class="hero-nums">
+      <div><strong id="num-parceiros">0</strong><span>Parceiros</span></div>
+      <div><strong id="num-cidades">0</strong><span>Cidades</span></div>
+      <div><strong id="num-categorias">0</strong><span>Ramos</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="barra">
+  <div class="container">
+    <div class="busca">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="busca" placeholder="Buscar parceiro, ramo ou cidade..." autocomplete="off" aria-label="Buscar parceiro">
+    </div>
+    <div class="grupo-filtro">
+      <span class="rotulo">Cidade</span>
+      <div class="chips cidades" id="filtro-cidades"></div>
+    </div>
+    <div class="grupo-filtro">
+      <span class="rotulo">Ramo</span>
+      <div class="chips" id="filtro-categorias"></div>
+    </div>
+    <p class="contagem" id="contagem"></p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="resultados" id="resultados"></div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Sua empresa quer fazer parte?</h2>
+    <p>Ofereça vantagens para mais de 10 mil associados e ganhe visibilidade em toda a região.
+       Ser parceiro JRPV não custa nada.</p>
+    <button class="btn-cheio" onclick="location.href='/seja-nosso-parceiro'">Quero ser parceiro</button>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>JRPV BRASIL</strong> — Proteção Patrimonial</p>
+    <p class="fone">0800 878 2311</p>
+    <p>Rua Padre Sebastião Pedrosa de Góis, 99 — Itabaiana, Sergipe<br>
+       Segunda a Sexta, 8h às 18h · Central 24h</p>
+  </div>
+</footer>
+
+<div class="fundo" id="fundo" role="dialog" aria-modal="true" aria-labelledby="ficha-nome" hidden>
+  <div class="ficha" id="ficha"></div>
+</div>
+
+<script>
+(function(){
+  const elResultados = document.getElementById('resultados');
+  const elCidades    = document.getElementById('filtro-cidades');
+  const elCategorias = document.getElementById('filtro-categorias');
+  const elBusca      = document.getElementById('busca');
+  const elContagem   = document.getElementById('contagem');
+  const elFundo      = document.getElementById('fundo');
+  const elFicha      = document.getElementById('ficha');
+
+  let cidadeAtiva = 'Todas';
+  let categoriaAtiva = 'Todos';
+  let focoAnterior = null;
+
+  const ordenar = (a, b) => a.localeCompare(b, 'pt-BR');
+  const quantos = (campo, valor) => PARCEIROS.filter(p => p[campo] === valor).length;
+
+  // Cidades com mais parceiros vêm primeiro — é onde o associado tem mais opção.
+  const cidades = [...new Set(PARCEIROS.map(p => p.cidade))]
+    .sort((a, b) => quantos('cidade', b) - quantos('cidade', a) || ordenar(a, b));
+  const categorias = [...new Set(PARCEIROS.map(p => p.categoria))].sort(ordenar);
+
+  document.getElementById('num-parceiros').textContent = PARCEIROS.length;
+  document.getElementById('num-cidades').textContent = cidades.length;
+  document.getElementById('num-categorias').textContent = categorias.length;
+
+  const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const escapar = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function sigla(nome){
+    const partes = nome
+      .replace(/[^\wÀ-ÿ\s.]/g, ' ')
+      .split(/[\s.]+/)
+      .filter(p => p && !['de','da','do','dos','das','e'].includes(p.toLowerCase()));
+    if (!partes.length) return '?';
+    // Nome de uma palavra só ("Powpix") rende duas letras; senão, a inicial das duas primeiras.
+    const letras = partes.length === 1 ? partes[0].slice(0, 2)
+                                       : partes.slice(0, 2).map(p => p[0]).join('');
+    return letras.toUpperCase();
+  }
+
+  const soDigitos = s => (s || '').replace(/\D/g, '');
+  const linkZap = p => 'https://wa.me/55' + soDigitos(p.whatsapp) + '?text=' +
+    encodeURIComponent('Olá! Sou associado JRPV e vi o benefício de vocês no Clube de Benefícios.');
+  const linkMapa = p => 'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent(p.endereco || (p.nome + ', ' + p.cidade + ' - ' + p.uf));
+
+  function resumir(texto, limite){
+    if (texto.length <= limite) return texto;
+    const corte = texto.slice(0, limite);
+    return corte.slice(0, corte.lastIndexOf(' ')) + '…';
+  }
+
+  // Marca d'água por ramo — é o fundo do card enquanto não chega foto de capa.
+  const ICONE_RAMO = {
+    'Esporte':'<path d="m6.5 6.5 11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/>',
+    'Saúde':'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    'Alimentícia':'<path d="M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>',
+    'Prestadores de serviços':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
+    'Tatuagem':'<path d="m12 19 7-7 3 3-7 7-3-3ZM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5ZM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
+    'Negócios':'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    'Concessionária de Motos':'<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>'
+  };
+
+  // As imagens são procuradas pelo slug, na pasta /parceiros/.
+  // Tenta .webp (que é o que otimizamos) e, se não achar, tenta .png.
+  // Não existindo nenhum dos dois, a imagem some e fica o fallback.
+  // (LOGOS_EMBUTIDAS só existe na versão de protótipo, que carrega tudo num arquivo só)
+  const embutida = slug => (window.LOGOS_EMBUTIDAS || {})[slug];
+  const caminhoCapa = p => embutida(p.slug + '-capa') || '/parceiros/' + p.slug + '-capa.webp';
+  const caminhoLogo = p => embutida(p.slug + '-logo') || '/parceiros/' + p.slug + '-logo.webp';
+  const TENTA_PNG = "if(this.src.endsWith('.webp')){this.src=this.src.replace('.webp','.png');return}";
+
+  function marcaAgua(categoria){
+    const desenho = ICONE_RAMO[categoria];
+    if (!desenho) return '';
+    return '<svg class="marca-agua" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+           'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+           desenho + '</svg>';
+  }
+
+  function visualDe(p){
+    const capa = '<span class="capa-wrap">' +
+      '<img src="' + caminhoCapa(p) + '" alt="" loading="lazy" ' +
+           'onload="this.parentNode.classList.add(\'ok\')" ' +
+           'onerror="' + TENTA_PNG + 'this.parentNode.remove()"></span>';
+
+    const selo = '<span class="selo-logo" style="background:' + p.cor + '">' +
+      '<span class="sigla" style="color:' + (p.claro ? '#1F2937' : '#FFFFFF') + '">' + sigla(p.nome) + '</span>' +
+      '<img src="' + caminhoLogo(p) + '" alt="' + escapar(p.nome) + '" loading="lazy" ' +
+           'onerror="' + TENTA_PNG + 'this.remove()" ' +
+           'onload="var s=this.previousElementSibling; if(s) s.remove()">' +
+    '</span>';
+
+    return marcaAgua(p.categoria) + capa + selo;
+  }
+
+  /* ---------- filtros ---------- */
+  function montarChips(container, valores, rotuloTodos, campo, aoTrocar){
+    const todos = document.createElement('button');
+    todos.innerHTML = rotuloTodos + '<span class="qtd">' + PARCEIROS.length + '</span>';
+    todos.dataset.valor = 'TODOS';
+    container.appendChild(todos);
+
+    valores.forEach(v => {
+      const b = document.createElement('button');
+      b.innerHTML = escapar(v) + '<span class="qtd">' + quantos(campo, v) + '</span>';
+      b.dataset.valor = v;
+      container.appendChild(b);
+    });
+
+    container.firstChild.classList.add('ativo');
+    container.addEventListener('click', e => {
+      const alvo = e.target.closest('button');
+      if (!alvo) return;
+      [...container.children].forEach(x => x.classList.remove('ativo'));
+      alvo.classList.add('ativo');
+      aoTrocar(alvo.dataset.valor);
+      desenhar();
+    });
+  }
+
+  montarChips(elCidades, cidades, 'Todas as cidades', 'cidade',
+    v => { cidadeAtiva = v === 'TODOS' ? 'Todas' : v; });
+  montarChips(elCategorias, categorias, 'Todos os ramos', 'categoria',
+    v => { categoriaAtiva = v === 'TODOS' ? 'Todos' : v; });
+
+  window.limparFiltros = function(){
+    cidadeAtiva = 'Todas';
+    categoriaAtiva = 'Todos';
+    elBusca.value = '';
+    [elCidades, elCategorias].forEach(c => {
+      [...c.children].forEach((x, i) => x.classList.toggle('ativo', i === 0));
+    });
+    desenhar();
+  };
+
+  /* ---------- grade ---------- */
+  function cartao(p, indice){
+    const zap = p.whatsapp
+      ? '<a class="zap" target="_blank" rel="noopener" href="' + linkZap(p) + '">WhatsApp</a>' : '';
+
+    return '<article class="card" tabindex="0" role="button" data-i="' + indice + '" ' +
+             'aria-label="Ver detalhes de ' + escapar(p.nome) + '">' +
+      '<div class="card-topo">' + visualDe(p) +
+      '</div>' +
+      '<div class="card-corpo">' +
+        '<span class="card-cat">' + escapar(p.categoria) + '</span>' +
+        '<h3>' + escapar(p.nome) + '</h3>' +
+        '<p class="card-resumo">' + escapar(resumir(p.descricao, 90)) + '</p>' +
+        '<span class="card-local">' + escapar(p.cidade) + ' - ' + escapar(p.uf) + '</span>' +
+      '</div>' +
+      '<div class="card-acoes">' + zap +
+        '<a class="mapa" target="_blank" rel="noopener" href="' + linkMapa(p) + '">Como chegar</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function desenhar(){
+    const termo = semAcento(elBusca.value.trim());
+    const lista = PARCEIROS.filter(p => {
+      if (cidadeAtiva !== 'Todas' && p.cidade !== cidadeAtiva) return false;
+      if (categoriaAtiva !== 'Todos' && p.categoria !== categoriaAtiva) return false;
+      if (!termo) return true;
+      return semAcento([p.nome, p.categoria, p.cidade, p.descricao].join(' ')).includes(termo);
+    });
+
+    const filtrando = cidadeAtiva !== 'Todas' || categoriaAtiva !== 'Todos' || termo;
+    elContagem.innerHTML = (lista.length === 1 ? '1 parceiro' : lista.length + ' parceiros') +
+      (filtrando ? ' <button onclick="limparFiltros()">limpar filtros</button>' : '');
+
+    if (!lista.length){
+      elResultados.innerHTML = '<p class="vazio">Nenhum parceiro encontrado com esse filtro.<br>' +
+        'Tente outra cidade ou outro ramo.</p>';
+      return;
+    }
+
+    const idx = p => PARCEIROS.indexOf(p);
+    const comCidade = cidades.filter(c => lista.some(p => p.cidade === c));
+
+    // Uma cidade só no resultado: grade direta. Várias: separa por cidade.
+    if (comCidade.length === 1){
+      elResultados.innerHTML = '<div class="grade">' +
+        lista.map(p => cartao(p, idx(p))).join('') + '</div>';
+      return;
+    }
+
+    elResultados.innerHTML = comCidade.map(c => {
+      const doGrupo = lista.filter(p => p.cidade === c);
+      return '<div>' +
+        '<div class="cidade-cab"><h2>' + escapar(c) + '</h2>' +
+          '<span>' + doGrupo.length + (doGrupo.length === 1 ? ' parceiro' : ' parceiros') + '</span></div>' +
+        '<div class="grade">' + doGrupo.map(p => cartao(p, idx(p))).join('') + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ---------- ficha do parceiro ---------- */
+  const ICONE = {
+    tel:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    zap:'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 0 16.47z"/></svg>',
+    mail:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>',
+    pin:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+  };
+
+  // O desconto de cada parceiro não vai no site de propósito: quem informa é o
+  // próprio parceiro, no contato. Evita promessa desencontrada com o associado.
+  const AVISO_BENEFICIO =
+    '<p class="ficha-aviso">Fale com o parceiro pelos contatos abaixo e ' +
+    '<strong>diga que você é associado JRPV</strong> para saber a vantagem disponível.</p>';
+
+  function linhaContato(icone, rotulo, valor, href){
+    if (!valor) return '';
+    const miolo = '<span class="icone">' + icone + '</span>' +
+      '<span class="valor"><small>' + rotulo + '</small>' + escapar(valor) + '</span>';
+    return href
+      ? '<a class="contato" href="' + href + '" target="_blank" rel="noopener">' + miolo + '</a>'
+      : '<div class="contato">' + miolo + '</div>';
+  }
+
+  function abrirFicha(p){
+    const zap = p.whatsapp
+      ? '<a class="zap" target="_blank" rel="noopener" href="' + linkZap(p) + '">Chamar no WhatsApp</a>' : '';
+
+    elFicha.innerHTML =
+      '<div class="ficha-topo">' + visualDe(p) +
+        '<button class="fechar" type="button" aria-label="Fechar">&times;</button>' +
+      '</div>' +
+      '<div class="ficha-corpo">' +
+        '<span class="ficha-cat">' + escapar(p.categoria) + '</span>' +
+        '<h2 id="ficha-nome">' + escapar(p.nome) + '</h2>' +
+        '<p class="ficha-cidade">' + escapar(p.cidade) + ' - ' + escapar(p.uf) + '</p>' +
+        '<p class="ficha-desc">' + escapar(p.descricao) + '</p>' +
+        AVISO_BENEFICIO +
+        '<div class="contatos">' +
+          linhaContato(ICONE.tel, 'Telefone', p.telefone, 'tel:+55' + soDigitos(p.telefone)) +
+          linhaContato(ICONE.zap, 'WhatsApp', p.whatsapp, linkZap(p)) +
+          linhaContato(ICONE.mail, 'E-mail', p.email, 'mailto:' + p.email) +
+          linhaContato(ICONE.pin, 'Endereço', p.endereco, linkMapa(p)) +
+        '</div>' +
+        '<div class="ficha-acoes">' + zap +
+          '<a class="principal" target="_blank" rel="noopener" href="' + linkMapa(p) + '">Como chegar</a>' +
+        '</div>' +
+      '</div>';
+
+    focoAnterior = document.activeElement;
+    elFundo.hidden = false;
+    requestAnimationFrame(() => elFundo.classList.add('aberto'));
+    document.body.classList.add('travado');
+    elFicha.scrollTop = 0;
+    elFicha.querySelector('.fechar').focus();
+  }
+
+  function fecharFicha(){
+    elFundo.classList.remove('aberto');
+    document.body.classList.remove('travado');
+    setTimeout(() => { elFundo.hidden = true; elFicha.innerHTML = ''; }, 220);
+    if (focoAnterior) focoAnterior.focus();
+  }
+
+  elResultados.addEventListener('click', e => {
+    if (e.target.closest('a')) return;         // botões do card seguem seu link
+    const card = e.target.closest('.card');
+    if (card) abrirFicha(PARCEIROS[+card.dataset.i]);
+  });
+  elResultados.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.card');
+    if (card){ e.preventDefault(); abrirFicha(PARCEIROS[+card.dataset.i]); }
+  });
+  elFundo.addEventListener('click', e => {
+    if (e.target === elFundo || e.target.closest('.fechar')) fecharFicha();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !elFundo.hidden) fecharFicha();
+  });
+
+  elBusca.addEventListener('input', desenhar);
+  desenhar();
+})();
+</script>
+</body>
+</html>

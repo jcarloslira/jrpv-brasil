@@ -172,6 +172,21 @@ app.post('/api/jrpv/boletos/consultar', async (req, res) => {
 // Serve static files from public directory
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Clube de Benefícios - página estática, servida fora do SPA
+app.get('/parceiros', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'parceiros.html'));
+});
+
+// Arquivo que nao existe tem que responder 404, e nao a home do SPA.
+// Sem isso, uma imagem faltando volta index.html com status 200 e o
+// navegador nunca dispara o onerror que faz a pagina cair no fallback.
+app.use((req, res, next) => {
+  if (path.extname(req.path)) {
+    return res.status(404).type('txt').send('Not found');
+  }
+  next();
+});
+
 // Fallback to index.html for SPA
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
