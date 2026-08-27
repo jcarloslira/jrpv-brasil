@@ -197,11 +197,23 @@ app.post('/api/jrpv/boletos/consultar', async (req, res) => {
       boletosData = boletosData.boletos || boletosData.resultado || boletosData.data || [];
     }
 
+    // Boleto CANCELADO nao e cobranca: e um boleto anulado, sem linha
+    // digitavel. Mandando ele para a tela, o associado ve varias cobrancas
+    // com "Nao foi possivel disponibilizar esta informacao" e acha que o site
+    // quebrou — foi exatamente esse o sintoma relatado.
+    const cancelado = (b) => /cancelad/i.test(String(b.situacao_boleto || ''));
+
+    const emOrdem = Array.isArray(boletosData)
+      ? boletosData
+          .filter(b => !cancelado(b))
+          .sort((a, b) => new Date(a.data_vencimento || 0) - new Date(b.data_vencimento || 0))
+      : boletosData;
+
     // Transform data to match frontend expected format
-    const transformedData = Array.isArray(boletosData) ? boletosData.map(boleto => {
+    const transformedData = Array.isArray(emOrdem) ? emOrdem.map(boleto => {
       // Determine if boleto is paid
       const isPago = boleto.situacao_boleto === 'BAIXADO' ? 'S' : 'N';
-      
+
       // Check if linha_digitavel is valid (not an error message)
       const linhaDigitavelValida = boleto.linha_digitavel && 
         !boleto.linha_digitavel.includes('Não foi possível') &&
@@ -224,7 +236,7 @@ app.post('/api/jrpv/boletos/consultar', async (req, res) => {
         pix: boleto.pix || null,
         veiculo: boleto.veiculo || []
       };
-    }) : boletosData;
+    }) : emOrdem;
 
     res.json({
       success: true,
