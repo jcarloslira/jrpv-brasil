@@ -64,7 +64,6 @@ app.post('/api/jrpv/boletos/consultar', async (req, res) => {
     const userToken = authData.token_usuario;
 
     // Step 2: Get boletos using user token
-    // Always enforce max 365 days interval (Hinova API limit)
     const formatDate = (date) => {
       const day = String(date.getDate()).padStart(2, '0');
       const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -78,53 +77,125 @@ app.post('/api/jrpv/boletos/consultar', async (req, res) => {
       return new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
     };
 
+    // Janela padrao: 3 meses para tras (pegar atrasado) e o resto para frente.
+    // Fica em 360 dias porque 365 encosta no teto da Hinova.
+    const hoje = new Date();
+    const janelaPadrao = () => {
+      const inicio = new Date(hoje.getFullYear(), hoje.getMonth() - 3, hoje.getDate());
+      return {
+        de: formatDate(inicio),
+        ate: formatDate(new Date(inicio.getTime() + 360 * 86400000))
+      };
+    };
+
     let startDate, endDate;
-    
+
     if (req.body.data_vencimento_inicial && req.body.data_vencimento_final) {
-      // Validate that interval doesn't exceed 365 days
       const reqStart = parseDate(req.body.data_vencimento_inicial);
       const reqEnd = parseDate(req.body.data_vencimento_final);
-      const diffDays = Math.floor((reqEnd - reqStart) / (1000 * 60 * 60 * 24));
-      
-      if (diffDays > 365) {
-        // Clamp to 365 days from start date
-        startDate = req.body.data_vencimento_inicial;
-        const clampedEnd = new Date(reqStart.getTime() + 364 * 24 * 60 * 60 * 1000);
-        endDate = formatDate(clampedEnd);
+      const diffDays = Math.floor((reqEnd - reqStart) / 86400000);
+
+      if (diffDays > 360) {
+        // O site manda uma janela fixa de 2 anos, escrita na mao. Recortar 360
+        // dias a partir do inicio dela deixaria a ponta final no passado — o
+        // certo e recentrar em volta de hoje, que e o que o associado precisa.
+        const padrao = janelaPadrao();
+        startDate = padrao.de;
+        endDate = padrao.ate;
       } else {
         startDate = req.body.data_vencimento_inicial;
         endDate = req.body.data_vencimento_final;
       }
     } else {
-      const now = new Date();
-      const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
-      const elevenMonthsLater = new Date(now.getFullYear(), now.getMonth() + 11, now.getDate());
-
-      startDate = formatDate(oneMonthAgo);
-      endDate = formatDate(elevenMonthsLater);
+      const padrao = janelaPadrao();
+      startDate = padrao.de;
+      endDate = padrao.ate;
     }
 
-    const boletosResponse = await fetch(`${HINOVA_BASE_URL}/listar/boleto/periodo`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Authorization': `Bearer ${userToken}`
-      },
-      body: JSON.stringify({
-        cpf_associado: cleanCpf,
-        data_vencimento_inicial: startDate,
-        data_vencimento_final: endDate
-      })
-    });
+    // Cada rota de boleto tem um teto de intervalo diferente, e a Hinova so
+    // conta isso depois que a requisicao ja falhou:
+    //   /listar/boleto/periodo            aceita ~1 ano  (a boa para consulta por CPF)
+    //   /listar/boleto-associado/periodo  "O intervalo de tempo maximo e de 90 dias"
+    // A segunda fica como reserva, com a janela encolhida para o teto dela.
+    const ROTAS_BOLETO = [
+      { caminho: '/listar/boleto/periodo', dias: null },
+      { caminho: '/listar/boleto-associado/periodo', dias: 89 }
+    ];
 
-    if (!boletosResponse.ok) {
-      const errorText = await boletosResponse.text();
-      console.error('Hinova API Error:', errorText);
-      throw new Error('CPF não encontrado ou erro ao consultar boletos');
+    // A Hinova responde 406 para tudo: parametro errado, periodo sem registro
+    // e CPF que nao existe. Sem separar os tres, associado em dia levava a
+    // mesma tela de erro de quem digitou o CPF errado.
+    const mensagemDe = (texto) => {
+      try {
+        const j = JSON.parse(texto);
+        return [j.mensagem, j.message, j.error, j.erro].flat().filter(Boolean).join(' | ');
+      } catch { return ''; }
+    };
+    const semRegistros = (t) => /n[ãa]o (foram|foi) encontrad|nenhum registro|sem registros/i.test(mensagemDe(t));
+    const cpfNaoExiste = (t) => /dados do associado inv[áa]lido|associado n[ãa]o encontrado/i.test(mensagemDe(t));
+
+    let boletosData = null;
+    let ultimoErro = null;
+
+    for (const { caminho, dias } of ROTAS_BOLETO) {
+      // se a rota tem teto proprio, encolhe a janela a partir da data inicial
+      const fim = dias
+        ? formatDate(new Date(parseDate(startDate).getTime() + dias * 86400000))
+        : endDate;
+
+      const resposta = await fetch(`${HINOVA_BASE_URL}${caminho}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': `Bearer ${userToken}`
+        },
+        body: JSON.stringify({
+          cpf_associado: cleanCpf,
+          data_vencimento_inicial: startDate,
+          data_vencimento_final: fim
+        })
+      });
+
+      const texto = await resposta.text();
+
+      if (resposta.ok) {
+        boletosData = texto.trim() ? JSON.parse(texto) : [];
+        break;
+      }
+
+      // Periodo vazio nao e erro: o associado simplesmente nao tem boleto aqui.
+      if (semRegistros(texto)) {
+        boletosData = [];
+        break;
+      }
+
+      (ultimoErro = ultimoErro || []).push({ rota: caminho, status: resposta.status, corpo: texto.slice(0, 300) });
+      console.error('Hinova API Error:', caminho, resposta.status, texto.slice(0, 300));
+
+      // CPF que nao existe e resposta definitiva — tentar a outra rota so
+      // faria o associado esperar o dobro para ver o mesmo aviso.
+      // Volta 200 de proposito: o site so mostra a mensagem quando a resposta
+      // e ok. Com 500 o associado le "Erro HTTP: 500" e nao entende nada.
+      if (cpfNaoExiste(texto)) {
+        return res.json({
+          success: false,
+          error: 'CPF não encontrado. Confira o número e tente novamente.',
+          detalhe: ultimoErro
+        });
+      }
     }
 
-    const boletosData = await boletosResponse.json();
+    if (boletosData === null) {
+      const e = new Error('Não foi possível consultar seus boletos agora. Tente novamente em alguns minutos.');
+      e.detalhe = ultimoErro;
+      throw e;
+    }
+
+    // As listagens da Hinova vem embrulhadas: {boletos: [...]}.
+    if (boletosData && !Array.isArray(boletosData)) {
+      boletosData = boletosData.boletos || boletosData.resultado || boletosData.data || [];
+    }
 
     // Transform data to match frontend expected format
     const transformedData = Array.isArray(boletosData) ? boletosData.map(boleto => {
@@ -164,7 +235,10 @@ app.post('/api/jrpv/boletos/consultar', async (req, res) => {
     console.error('API Error:', error);
     res.status(500).json({
       success: false,
-      error: error.message || 'Erro ao consultar boletos'
+      error: error.message || 'Erro ao consultar boletos',
+      // o que a Hinova respondeu de fato — sem isso todo problema vira
+      // "CPF nao encontrado" e nao da pra saber o que aconteceu
+      detalhe: error.detalhe || null
     });
   }
 });
