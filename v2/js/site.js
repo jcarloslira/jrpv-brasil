@@ -6,6 +6,15 @@
 const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const temGsap = () => typeof window.gsap !== 'undefined';
 
+/* Nada na página nasce escondido pelo CSS sozinho: só escondemos quando dá
+   para animar de verdade. Se o GSAP não carregou, se a pessoa pediu menos
+   movimento ou se a aba está em segundo plano (aí o navegador congela o
+   relógio da animação e o texto ficaria parado no meio do caminho), o site
+   aparece inteiro de uma vez. Foi esse congelamento que deixou o topo em
+   branco e empilhou um texto em cima do outro. */
+const podeAnimar = () =>
+  temGsap() && !reduzido && document.visibilityState === 'visible';
+
 /* ------------------------------------------------------------------ nav */
 
 function montarNav() {
@@ -53,7 +62,8 @@ function entradaDoHero() {
   if (!hero) return;
   hero.classList.add('pronto');
 
-  if (reduzido || !temGsap()) {
+  if (!podeAnimar()) {
+    document.documentElement.classList.remove('anima');
     hero.querySelectorAll('.linha > span, [data-hero-entra]').forEach(el => {
       el.style.transform = 'none'; el.style.opacity = '1';
     });
@@ -62,13 +72,50 @@ function entradaDoHero() {
 
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
+  /* vigia: o topo é a primeira coisa que a pessoa vê, então ele não pode
+     depender de a animação terminar. Se em 2,5 s ela não acabou, o vigia
+     joga a linha do tempo para o fim e o topo aparece pronto. */
+  const vigia = setTimeout(() => { tl.progress(1); }, 2500);
+  tl.eventCallback('onComplete', () => {
+    clearTimeout(vigia);
+    document.documentElement.classList.remove('anima');
+  });
+
   tl.to('.hero .linha > span', { y: '0%', duration: 1.25, stagger: 0.085 }, 0.15)
     .from('.hero .selo', { y: 14, opacity: 0, duration: .9 }, 0.1)
     .from('.hero__lede', { y: 18, opacity: 0, duration: 1 }, 0.72)
     .from('.hero__acoes > *', { y: 18, opacity: 0, duration: .9, stagger: .08 }, 0.86)
-    .from('.painel', { y: 34, opacity: 0, duration: 1.3 }, 0.55)
-    .from('.painel__item', { y: 18, opacity: 0, duration: .8, stagger: .07 }, 0.95)
-    .from('.rolar', { opacity: 0, duration: .8 }, 1.5);
+    /* clearProps é obrigatório aqui. Sem ele o GSAP deixa um transform fixo
+       no quadro, que (a) às vezes trava no deslocamento da entrada e (b)
+       sobrescreve para sempre o transform do CSS — matando o parallax do
+       mouse, que mexe nas variáveis --mx e --my. */
+    .from('.hero__quadro', { x: 48, opacity: 0, duration: 1.4, clearProps: 'transform,opacity' }, 0.42)
+    .from('.hero__onda', { yPercent: 60, opacity: 0, duration: 1.1 }, 0.9);
+}
+
+/* O quadro da cidade acompanha o mouse de longe — poucos pixels, so para a
+   faixa azul nao parecer uma imagem colada. No celular nao existe mouse,
+   entao nada disso roda. */
+function quadroVivo() {
+  const quadro = document.querySelector('[data-quadro]');
+  if (!quadro || reduzido) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const hero = quadro.closest('.hero');
+  if (!hero) return;
+
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    quadro.style.setProperty('--mx', (x * 16).toFixed(1) + 'px');
+    quadro.style.setProperty('--my', (y * 12).toFixed(1) + 'px');
+  });
+
+  hero.addEventListener('pointerleave', () => {
+    quadro.style.setProperty('--mx', '0px');
+    quadro.style.setProperty('--my', '0px');
+  });
 }
 
 /* -------------------------------------------------- revelação por rolagem */
@@ -77,7 +124,7 @@ function revelacoes() {
   const alvos = document.querySelectorAll('[data-entra]');
   if (!alvos.length) return;
 
-  if (reduzido || !temGsap()) {
+  if (!podeAnimar()) {
     alvos.forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
     return;
   }
@@ -120,16 +167,23 @@ function contadores() {
 
   nums.forEach((el) => {
     const alvo = parseFloat(el.dataset.conta);
-    if (reduzido || !temGsap()) { el.textContent = formatar(alvo, el); return; }
+    if (!podeAnimar()) { el.textContent = formatar(alvo, el); return; }
 
+    /* O número só é zerado na hora em que a contagem começa. Antes disso
+       vale o que está escrito no HTML — assim ninguém pega a faixa parada
+       em "0+ / 0 / R$ 0M+" enquanto espera a rolagem chegar nela. */
     const obj = { v: 0 };
-    el.textContent = formatar(0, el);
     gsap.to(obj, {
       v: alvo,
       duration: 2.1,
       ease: 'power2.out',
       onUpdate: () => { el.textContent = formatar(obj.v, el); },
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 92%',
+        once: true,
+        onEnter: () => { el.textContent = formatar(0, el); }
+      }
     });
   });
 }
@@ -376,6 +430,9 @@ function iniciar() {
   if (!temGsap()) document.documentElement.classList.add('sem-motion');
   else gsap.registerPlugin(ScrollTrigger);
 
+  // só a partir daqui o CSS pode esconder o que vai entrar rolando
+  if (podeAnimar()) document.documentElement.classList.add('revela');
+
   montarNav();
   entradaDoHero();
   revelacoes();
@@ -384,14 +441,7 @@ function iniciar() {
   boletoVivo();
   mapaVivo();
   paralaxe();
-
-  // a cidade do hero
-  const tela = document.querySelector('.hero__cidade');
-  if (tela) {
-    import('./cidade.js')
-      .then(m => m.montarCidade(tela))
-      .catch(() => { tela.style.display = 'none'; });
-  }
+  quadroVivo();
 
   if (temGsap()) ScrollTrigger.refresh();
 }

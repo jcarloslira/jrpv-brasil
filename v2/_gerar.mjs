@@ -126,7 +126,7 @@ const molde = ({ arquivo, titulo, descricao, atual, css = [], js = [], conteudo 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${titulo}</title>
 <meta name="description" content="${descricao}">
-<meta name="theme-color" content="#070B16">
+<meta name="theme-color" content="#0052CC">
 <link rel="icon" href="/v2/img/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${titulo}">
@@ -134,7 +134,7 @@ const molde = ({ arquivo, titulo, descricao, atual, css = [], js = [], conteudo 
 <meta property="og:locale" content="pt_BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/v2/css/site.css">
 <link rel="stylesheet" href="/v2/css/paginas.css">
 ${css.map(c => `<link rel="stylesheet" href="${c}">`).join('\n')}
@@ -154,6 +154,8 @@ ${rodape()}
 </html>
 `;
 
+const ONDA = 'M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z';
+
 const capa = (rotulo, h1, sub, migalha) => `
 <section class="capa">
   <div class="wrap">
@@ -161,6 +163,9 @@ const capa = (rotulo, h1, sub, migalha) => `
     <span class="rotulo">${rotulo}</span>
     <h1>${h1}</h1>
     <p class="sub" style="margin-top:1.2rem">${sub}</p>
+  </div>
+  <div class="capa__onda" aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="${ONDA}"/></svg>
   </div>
 </section>`;
 

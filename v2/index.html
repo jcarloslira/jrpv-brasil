@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JRPV BRASIL — Proteção veicular para carro e moto no Nordeste</title>
 <meta name="description" content="Associação de socorro mútuo com mais de 30 mil associados em 210 municípios de 3 estados. Assistência 24 horas pelo 0800 878 2311. Cadastrada na SUSEP.">
-<meta name="theme-color" content="#070B16">
+<meta name="theme-color" content="#0052CC">
 <link rel="icon" href="/v2/img/logo.png">
 
 <meta property="og:type" content="website">
@@ -15,10 +15,25 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/v2/css/site.css">
 <link rel="stylesheet" href="/v2/css/home.css">
+
+<script>
+/* O título do topo só se esconde para subir na entrada quando a animação tem
+   chance real de rodar: movimento liberado e a aba à vista. Em qualquer outro
+   caso ele nasce na tela. E vale um limite de 2,5 s — se a animação travar no
+   meio (aba em segundo plano, GSAP demorando), o título aparece assim mesmo.
+   Foi essa trava que deixou o topo em branco no print do cliente. */
+(function () {
+  var parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (parado || document.visibilityState !== 'visible') return;
+  var raiz = document.documentElement;
+  raiz.classList.add('anima');
+  setTimeout(function () { raiz.classList.remove('anima'); }, 2500);
+})();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
@@ -75,78 +90,81 @@
 
 <!-- ============================================================ HERO -->
 <section class="hero" aria-labelledby="hero-h">
-  <canvas class="hero__cidade" aria-hidden="true"></canvas>
-  <div class="hero__veu" aria-hidden="true"></div>
-  <div class="hero__grao" aria-hidden="true"></div>
+  <div class="wrap hero__grade">
 
-  <div class="hero__conteudo">
-    <div class="wrap hero__grade">
+    <div>
+      <span class="selo">
+        <span class="selo__ponto" aria-hidden="true"></span>
+        Associação <b>cadastrada na SUSEP</b> · desde 2019
+      </span>
 
-      <div>
-        <span class="selo">
-          <span class="selo__ponto" aria-hidden="true"></span>
-          Associação <b>cadastrada na SUSEP</b> · 7 anos de estrada
-        </span>
+      <h1 id="hero-h">
+        <span class="linha"><span>Sinta a liberdade</span></span>
+        <span class="linha"><span>de estar <em>protegido</em></span></span>
+      </h1>
 
-        <h1 id="hero-h">
-          <span class="linha"><span>Sinta a liberdade</span></span>
-          <span class="linha"><span>de estar <em>protegido</em></span></span>
-        </h1>
+      <p class="hero__lede">
+        Do nosso Nordeste para o Brasil! Mais de 6 anos cuidando do seu veículo
+        e da sua família com a força e a garra do <b>povo sergipano</b>.
+      </p>
 
-        <p class="hero__lede">
-          Do nosso Nordeste para o Brasil. A JRPV é uma associação de socorro mútuo:
-          <b>30 mil motoristas</b> que dividem entre si o custo de proteger uns aos outros,
-          em <b>210 municípios</b> de três estados.
-        </p>
-
-        <div class="hero__acoes">
-          <a class="btn btn--primario btn--g" href="/v2/cotacao.html">
-            Faça uma cotação
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="btn btn--vazado btn--g" href="/v2/consulta-boletos.html">
-            Consulta de boletos
-          </a>
-        </div>
+      <div class="hero__acoes">
+        <a class="btn btn--claro btn--g" href="/v2/cotacao.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg>
+          Faça uma cotação
+        </a>
+        <a class="btn btn--vazado btn--g" href="/v2/consulta-boletos.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Consulta de Boletos
+        </a>
       </div>
-
-      <aside class="painel" aria-label="A JRPV em números">
-        <div class="painel__topo">
-          <span class="painel__tit">A JRPV hoje</span>
-          <span class="painel__viva">Dados de 2026</span>
-        </div>
-
-        <div class="painel__lista">
-          <div class="painel__item">
-            <div class="painel__num"><span data-conta="30000">30.000</span><small>+</small></div>
-            <div class="painel__rot">Associados</div>
-          </div>
-          <div class="painel__item">
-            <div class="painel__num"><span data-conta="210">210</span></div>
-            <div class="painel__rot">Municípios atendidos</div>
-          </div>
-          <div class="painel__item">
-            <div class="painel__num"><small>R$</small> <span data-conta="30">30</span><small>M+</small></div>
-            <div class="painel__rot">Já ressarcidos</div>
-          </div>
-          <div class="painel__item">
-            <div class="painel__num"><span data-conta="3">3</span></div>
-            <div class="painel__rot">Estados do Nordeste</div>
-          </div>
-        </div>
-
-        <div class="painel__pe">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 4 6v6c0 4.8 3.3 8.7 8 9.5 4.7-.8 8-4.7 8-9.5V6l-8-3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>O escritório fecha às 18h. <b>A assistência não fecha:</b> 0800 878 2311, qualquer hora.</span>
-        </div>
-      </aside>
-
     </div>
+
+    <!-- A cidade em pixel art da JRPV: e o mesmo filme do site no ar, no
+         mesmo quadro arredondado. So ganhou a entrada e o parallax do mouse. -->
+    <div class="hero__quadro" data-quadro>
+      <video autoplay loop muted playsinline
+             poster="/v2/img/logo.png" aria-hidden="true" tabindex="-1">
+        <source src="/assets/videos/animacao-hero.mp4" type="video/mp4">
+      </video>
+    </div>
+
   </div>
 
-  <div class="rolar" aria-hidden="true">
-    <span>Role</span>
-    <span class="rolar__trilho"></span>
+  <div class="hero__onda" aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"/></svg>
+  </div>
+</section>
+
+<!-- ========================================================== NÚMEROS -->
+<section class="numeros" aria-labelledby="num-h">
+  <h2 id="num-h" class="so-leitor">A JRPV em números</h2>
+  <div class="wrap numeros__grade" data-entra data-entra-filhos>
+
+    <div class="fato">
+      <span class="fato__icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="fato__v"><span data-conta="30000">30.000</span>+</div>
+      <div class="fato__r">Associados</div>
+    </div>
+
+    <div class="fato">
+      <span class="fato__icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
+      </span>
+      <div class="fato__v"><span data-conta="210">210</span></div>
+      <div class="fato__r">Municípios</div>
+    </div>
+
+    <div class="fato">
+      <span class="fato__icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m22 7-8.5 8.5-5-5L2 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="fato__v">R$ <span data-conta="30">30</span>M+</div>
+      <div class="fato__r">Em ressarcimentos</div>
+    </div>
+
   </div>
 </section>
 
