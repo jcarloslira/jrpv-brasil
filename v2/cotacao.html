@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faça uma cotação — JRPV BRASIL</title>
+<meta name="description" content="Diga qual é o seu veículo e a JRPV volta com o valor da proteção. Leva dois minutos e não tem compromisso.">
+<meta name="theme-color" content="#070B16">
+<link rel="icon" href="/v2/img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faça uma cotação — JRPV BRASIL">
+<meta property="og:description" content="Diga qual é o seu veículo e a JRPV volta com o valor da proteção. Leva dois minutos e não tem compromisso.">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v2/css/site.css">
+<link rel="stylesheet" href="/v2/css/paginas.css">
+<link rel="stylesheet" href="/v2/css/home.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script type="module" src="/v2/js/site.js"></script>
+<script type="module" src="/v2/js/cotacao.js"></script>
+</head>
+<body>
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap topo__barra">
+    <a class="marca" href="/v2/">
+      <img src="/v2/img/logo.png" alt="" width="38" height="38">
+      <span class="marca__txt">
+        <span class="marca__nome">JRPV <b>BRASIL</b></span>
+        <span class="marca__sub">Proteção Patrimonial</span>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/v2/sobre.html">Sobre</a>
+      <a href="/v2/servicos.html">Serviços</a>
+      <a href="/v2/contatos.html">Contatos</a>
+      <a href="/parceiros">Clube de Benefícios</a>
+      <a href="/v2/seja-nosso-parceiro.html">Seja Nosso Parceiro</a>
+    </nav>
+    <div class="topo__acoes">
+      <a class="topo__link" href="/v2/consulta-boletos.html">2ª via de boleto</a>
+      <a class="topo__btn" href="/v2/cotacao.html">Faça uma cotação</a>
+      <button class="hamb" type="button" aria-expanded="false" aria-label="Abrir menu" aria-controls="gaveta"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="gaveta" id="gaveta" aria-label="Menu">
+  <a href="/v2/">Início</a>
+  <a href="/v2/sobre.html">Sobre</a>
+  <a href="/v2/servicos.html">Serviços</a>
+  <a href="/v2/contatos.html">Contatos</a>
+  <a href="/parceiros">Clube de Benefícios</a>
+  <a href="/v2/seja-nosso-parceiro.html">Seja Nosso Parceiro</a>
+  <a href="/v2/consulta-boletos.html">2ª via de boleto</a>
+  <a href="/assets/regulamento-interno.pdf">Regulamento</a>
+  <div class="gaveta__pe">
+    <a class="btn btn--primario" href="/v2/cotacao.html">Faça uma cotação</a>
+    <a class="btn btn--vazado" href="tel:08008782311">Ligar 0800 878 2311</a>
+  </div>
+</nav>
+<main id="principal">
+
+
+<section class="capa">
+  <div class="wrap">
+    <p class="migalhas"><a href="/v2/">Início</a> <span>/</span> Cotação</p>
+    <span class="rotulo">Cotação</span>
+    <h1>Quanto custa proteger<br>o seu veículo?</h1>
+    <p class="sub" style="margin-top:1.2rem">Três passos, dois minutos. Um consultor retorna com o valor — sem compromisso e sem cobrança para consultar.</p>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap cotacao-grade">
+
+    <div class="cotacao-caixa">
+      <div class="trilha" aria-hidden="true">
+        <div class="trilha__itens">
+          <div class="trilha__item agora"><i><span>1</span></i><span class="rot">O veículo</span></div>
+          <div class="trilha__item"><i><span>2</span></i><span class="rot">Onde você está</span></div>
+          <div class="trilha__item"><i><span>3</span></i><span class="rot">Seus dados</span></div>
+        </div>
+        <div class="trilha__barra"><i></i></div>
+      </div>
+
+      <form data-cotacao novalidate>
+
+        <!-- 1 -->
+        <section class="passo" aria-label="O veículo">
+          <h2>Qual é o veículo?</h2>
+          <p class="passo__dica">Se não souber algum campo, pode deixar em branco.</p>
+
+          <div class="campo">
+            <span class="campo__rot">Tipo</span>
+            <div class="escolhas">
+              <label class="escolha">
+                <input type="radio" name="tipo" value="1" checked>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M3 13.5h18M5.5 13.5 7 7.5a2 2 0 0 1 1.9-1.5h6.2A2 2 0 0 1 17 7.5l1.5 6M3 13.5V18h3v-1.5h12V18h3v-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Carro
+                </span>
+              </label>
+              <label class="escolha">
+                <input type="radio" name="tipo" value="2">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="17" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="17" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 17h5l3.5-6H13m-5 0h3l2 4M9 7h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Moto
+                </span>
+              </label>
+              <label class="escolha">
+                <input type="radio" name="tipo" value="3">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M2 15.5h1.5m0 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0m0 0h7m0 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0m0 0H22v-4l-3-1-2-3.5h-3.5v8.5M2 7h11v8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Caminhonete
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="aviso-crm" data-aviso-crm hidden>
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 7v4m0 3h.01M10 2.5 1.8 16.5h16.4L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>A lista de modelos não respondeu agora. Pode digitar à mão — a gente confere no retorno.</span>
+          </div>
+
+          <div class="linha-campos--3 linha-campos">
+            <div class="campo">
+              <label for="marca">Marca</label>
+              <select id="marca" name="marca" data-crm data-livre="Ex.: Fiat"><option value="">Carregando…</option></select>
+            </div>
+            <div class="campo">
+              <label for="ano">Ano do modelo</label>
+              <select id="ano" name="ano" data-crm data-livre="Ex.: 2019" disabled><option value="">Escolha a marca primeiro</option></select>
+            </div>
+            <div class="campo">
+              <label for="modelo">Modelo</label>
+              <select id="modelo" name="modelo" data-crm data-livre="Ex.: Argo Drive 1.0" disabled><option value="">Escolha o ano primeiro</option></select>
+            </div>
+          </div>
+
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="placa">Placa <span class="campo__dica">(se já tiver)</span></label>
+              <input type="text" id="placa" name="placa" placeholder="ABC-1D23" autocomplete="off">
+            </div>
+            <div class="campo" style="align-self:end;padding-bottom:.7rem">
+              <label class="marcar">
+                <input type="checkbox" name="trabalho">
+                <span>Uso o veículo para trabalhar (app, entrega, frete)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="passo__acoes">
+            <button class="btn btn--primario btn--g" type="button" data-vai="1">Continuar <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </section>
+
+        <!-- 2 -->
+        <section class="passo" aria-label="Onde você está" hidden>
+          <h2>Onde você está?</h2>
+          <p class="passo__dica">Serve para te ligar o consultor da sua região.</p>
+
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="uf">Estado</label>
+              <select id="uf" name="uf" data-crm data-livre="Ex.: Sergipe"><option value="">Carregando…</option></select>
+            </div>
+            <div class="campo">
+              <label for="cidade">Cidade</label>
+              <select id="cidade" name="cidade" data-crm data-livre="Ex.: Itabaiana" disabled><option value="">Escolha o estado primeiro</option></select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="observacao">Quer dizer mais alguma coisa? <span class="campo__dica">(opcional)</span></label>
+            <textarea id="observacao" name="observacao" placeholder="Ex.: já tenho proteção em outra associação e quero comparar o valor."></textarea>
+          </div>
+
+          <div class="passo__acoes">
+            <button class="btn btn--primario btn--g" type="button" data-vai="1">Continuar <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="voltar" type="button" data-vai="-1">Voltar</button>
+          </div>
+        </section>
+
+        <!-- 3 -->
+        <section class="passo" aria-label="Seus dados" hidden>
+          <h2>Para onde mandamos o valor?</h2>
+          <p class="passo__dica">Um consultor liga em até um dia útil. Nada de robô.</p>
+
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Como está no documento">
+          </div>
+
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="telefone">Telefone com DDD</label>
+              <input type="tel" id="telefone" name="telefone" required data-valida="telefone"
+                     autocomplete="tel" inputmode="numeric" placeholder="(79) 99999-9999">
+            </div>
+            <div class="campo">
+              <label for="email">E-mail <span class="campo__dica">(opcional)</span></label>
+              <input type="email" id="email" name="email" data-valida="email" autocomplete="email" placeholder="voce@email.com">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="cpf">CPF <span class="campo__dica">(opcional, adianta o cadastro)</span></label>
+            <input type="text" id="cpf" name="cpf" data-valida="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00">
+          </div>
+
+          <p class="erro-envio" data-erro hidden></p>
+
+          <div class="passo__acoes">
+            <button class="btn btn--primario btn--g" type="submit" data-enviar>Enviar e receber o valor</button>
+            <button class="voltar" type="button" data-vai="-1">Voltar</button>
+          </div>
+
+          <p style="font-size:.82rem;color:var(--cinza);line-height:1.5">
+            Seus dados vão direto para o sistema de atendimento da JRPV e servem só para
+            esta cotação.
+          </p>
+        </section>
+
+      </form>
+    </div>
+
+    <aside class="lado">
+      <div class="lado__bloco">
+        <h3>O que acontece depois</h3>
+        <ul class="lado__lista">
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="m4 10.5 4 4 8-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>O pedido entra na fila do <b>consultor da sua região</b>.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="m4 10.5 4 4 8-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ele liga em <b>até um dia útil</b> com o valor do plano.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="m4 10.5 4 4 8-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Se fechar, marca a <b>vistoria</b> perto de você.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="m4 10.5 4 4 8-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Consultar <b>não custa nada</b> e não obriga a nada.</span></li>
+        </ul>
+      </div>
+
+      <a class="lado__fone" href="tel:08008782311">
+        <small>Prefere falar agora?</small>
+        <b>0800 878 2311</b>
+        <p>Central 24 horas, ligação gratuita.</p>
+      </a>
+
+      <div class="lado__bloco">
+        <h3>Por que a JRPV</h3>
+        <ul class="lado__lista">
+          <li><span><b>30 mil associados</b> em 210 municípios de três estados.</span></li>
+          <li><span><b>R$ 30 milhões</b> já devolvidos a quem precisou.</span></li>
+          <li><span>Associação <b>cadastrada na SUSEP</b>, desde 2019 na estrada.</span></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__topo">
+      <div>
+        <a class="marca" href="/v2/">
+          <img src="/v2/img/logo.png" alt="" width="38" height="38">
+          <span class="marca__txt">
+            <span class="marca__nome" style="color:#fff">JRPV <b style="color:#4D94FF">BRASIL</b></span>
+            <span class="marca__sub" style="color:rgba(255,255,255,.55)">Proteção Patrimonial</span>
+          </span>
+        </a>
+        <p class="rodape__lede">
+          Associação de socorro mútuo fundada em 2019, em Itabaiana, Sergipe.
+          Cadastrada na SUSEP.
+        </p>
+      </div>
+      <div>
+        <h4>A associação</h4>
+        <ul>
+          <li><a href="/v2/sobre.html">Sobre a JRPV</a></li>
+          <li><a href="/v2/servicos.html">Serviços</a></li>
+          <li><a href="/parceiros">Clube de Benefícios</a></li>
+          <li><a href="/v2/seja-nosso-parceiro.html">Seja nosso parceiro</a></li>
+          <li><a href="/assets/regulamento-interno.pdf">Regulamento interno</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Associado</h4>
+        <ul>
+          <li><a href="/v2/consulta-boletos.html">Segunda via de boleto</a></li>
+          <li><a href="/v2/cotacao.html">Fazer uma cotação</a></li>
+          <li><a href="/v2/contatos.html">Falar com a gente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Assistência 24 horas</h4>
+        <a class="rodape__fone" href="tel:08008782311">
+          <span><small>Ligação gratuita</small>0800 878 2311</span>
+        </a>
+        <ul style="margin-top:1.2rem">
+          <li><span>Rua Padre Sebastião Pedrosa de Góis, 99</span></li>
+          <li><span>Itabaiana — Sergipe</span></li>
+          <li><span>Escritório: seg a sex, 8h às 18h</span></li>
+          <li><a href="mailto:contato@jrpvbrasil.com">contato@jrpvbrasil.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape__legal">
+      <span>© 2026 JRPV BRASIL Proteção Patrimonial</span>
+      <span>A JRPV é uma associação de socorro mútuo, não é seguradora.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5579999999999" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+</a>
+</body>
+</html>

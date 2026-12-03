@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { montarRotas as montarPowerCrm, temToken as temTokenPowerCrm } from './powercrm.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,10 +38,10 @@ app.post('/api/jrpv/boletos/consultar', async (req, res) => {
     }
 
     const cleanCpf = cpf.replace(/\D/g, '');
-    const HINOVA_BASE_URL = 'https://api.hinova.com.br/api/sga/v2';
-    const ASSOCIATION_TOKEN = 'ab48ad7f43d5faba65b5d6780d975c528afb96cf80af4f1b4933d76df265ca8e8e0ee0022169db20384dd85438aa3d995d938883ce5c59867385c27227f33233c3965090a4ce014ab299762e7c01ad1d31a77540544dbd98ab4373617f510c56';
-    const USER_LOGIN = 'jean';
-    const USER_PASSWORD = 'Naej159';
+    const HINOVA_BASE_URL = process.env.HINOVA_BASE_URL || 'https://api.hinova.com.br/api/sga/v2';
+    const ASSOCIATION_TOKEN = process.env.HINOVA_TOKEN_API || 'ab48ad7f43d5faba65b5d6780d975c528afb96cf80af4f1b4933d76df265ca8e8e0ee0022169db20384dd85438aa3d995d938883ce5c59867385c27227f33233c3965090a4ce014ab299762e7c01ad1d31a77540544dbd98ab4373617f510c56';
+    const USER_LOGIN = process.env.HINOVA_USUARIO || 'jean';
+    const USER_PASSWORD = process.env.HINOVA_SENHA || 'Naej159';
 
     // Step 1: Authenticate user to get user token
     const authResponse = await fetch(`${HINOVA_BASE_URL}/usuario/autenticar`, {
@@ -209,31 +210,44 @@ app.post('/api/jrpv/boletos/consultar', async (req, res) => {
           .sort((a, b) => new Date(a.data_vencimento || 0) - new Date(b.data_vencimento || 0))
       : boletosData;
 
-    // Transform data to match frontend expected format
+    // A Hinova devolve o cadastro inteiro junto do boleto: nome, CPF, e-mail,
+    // telefone, celular, cidade, data de expedicao do RG. Esta rota nao pede
+    // senha — basta um CPF — entao mandar isso para o navegador entrega os
+    // dados do associado a qualquer um que digite o numero. Aqui so sai o que
+    // a tela precisa para a pessoa pagar.
     const transformedData = Array.isArray(emOrdem) ? emOrdem.map(boleto => {
-      // Determine if boleto is paid
-      const isPago = boleto.situacao_boleto === 'BAIXADO' ? 'S' : 'N';
-
-      // Check if linha_digitavel is valid (not an error message)
-      const linhaDigitavelValida = boleto.linha_digitavel && 
+      // "Nao foi possivel disponibilizar esta informacao pois o prazo..." vem
+      // no lugar da linha nos boletos ja baixados: isso nao e linha digitavel.
+      const linhaDigitavelValida = boleto.linha_digitavel &&
         !boleto.linha_digitavel.includes('Não foi possível') &&
         !boleto.linha_digitavel.includes('Nao foi possivel');
-      
-      // Build dados_pagamento object for the frontend
-      const dados_pagamento = {
-        linha_digitavel: linhaDigitavelValida ? boleto.linha_digitavel : null,
-        codigo_barras: null
-      };
+
+      const linha = linhaDigitavelValida ? boleto.linha_digitavel : null;
+
+      // o pix vem com as duas chaves presentes e nulas quando nao ha pix
+      const pixCola = boleto.pix?.copia_cola || null;
+      const pix = pixCola ? { copia_cola: pixCola, qrcode: boleto.pix?.qrcode || null } : null;
 
       return {
-        ...boleto,
         _id: boleto.codigo_boleto || boleto.nosso_numero,
-        pago: isPago,
+        nosso_numero: boleto.nosso_numero,
+        codigo_boleto: boleto.codigo_boleto,
+        data_vencimento: boleto.data_vencimento,
+        data_vencimento_original: boleto.data_vencimento_original,
+        data_pagamento: boleto.data_pagamento,
+        valor_boleto: boleto.valor_boleto,
+        valor_pagamento: boleto.valor_pagamento,
+        situacao_boleto: boleto.situacao_boleto,
+        tipo_boleto: boleto.tipo_boleto,
+        mes_referente: boleto.mes_referente || '',
+        parcela_paga: boleto.parcela_paga,
+        pago: boleto.situacao_boleto === 'BAIXADO' ? 'S' : 'N',
         referente: boleto.mes_referente || '',
-        dados_pagamento: dados_pagamento,
-        // Keep original fields as well
-        linha_digitavel: boleto.linha_digitavel,
-        pix: boleto.pix || null,
+        linha_digitavel: linha,
+        // PDF pronto da propria Hinova: evita mandar o associado pedir no WhatsApp
+        link_boleto: boleto.link_boleto || null,
+        pix,
+        dados_pagamento: { linha_digitavel: linha, codigo_barras: null },
         veiculo: boleto.veiculo || []
       };
     }) : emOrdem;
@@ -254,6 +268,20 @@ app.post('/api/jrpv/boletos/consultar', async (req, res) => {
     });
   }
 });
+
+montarPowerCrm(app);
+
+// Site novo (v2), em avaliacao. Fica em /v2 ate substituir a home.
+// Vem antes do static do public para que /v2 nunca caia no SPA.
+app.use('/v2', express.static(path.join(__dirname, 'v2'), {
+  extensions: ['html'],
+  setHeaders(res, caminho) {
+    // a sequencia de quadros da animacao nunca muda: cache longo
+    if (caminho.includes(`${path.sep}seq${path.sep}`)) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+  }
+}));
 
 // Serve static files from public directory
 app.use(express.static(path.join(__dirname, 'public')));
@@ -280,4 +308,5 @@ app.get('*', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`🚀 JRPV Brasil server running on http://localhost:${PORT}/`);
+  console.log(`   Power CRM: ${temTokenPowerCrm() ? "ligado" : "SEM TOKEN (defina POWERCRM_TOKEN)"}`);
 });

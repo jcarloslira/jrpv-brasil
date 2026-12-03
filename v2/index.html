@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JRPV BRASIL — Proteção veicular para carro e moto no Nordeste</title>
+<meta name="description" content="Associação de socorro mútuo com mais de 30 mil associados em 210 municípios de 3 estados. Assistência 24 horas pelo 0800 878 2311. Cadastrada na SUSEP.">
+<meta name="theme-color" content="#070B16">
+<link rel="icon" href="/v2/img/logo.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="JRPV BRASIL — Proteção veicular no Nordeste">
+<meta property="og:description" content="Mais de 30 mil associados, 210 municípios, R$ 30 milhões em ressarcimentos. Assistência 24h.">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/v2/css/site.css">
+<link rel="stylesheet" href="/v2/css/home.css">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script type="module" src="/v2/js/site.js"></script>
+<script type="module" src="/v2/js/boletos.js"></script>
+</head>
+<body>
+
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+
+<!-- ============================================================ TOPO -->
+<header class="topo">
+  <div class="wrap topo__barra">
+    <a class="marca" href="/v2/">
+      <img src="/v2/img/logo.png" alt="" width="42" height="42">
+      <span class="marca__txt">
+        <span class="marca__nome">JRPV <b>BRASIL</b></span>
+        <span class="marca__sub">Proteção Patrimonial</span>
+      </span>
+    </a>
+
+    <nav class="menu" aria-label="Principal">
+      <a href="/v2/sobre.html">Sobre</a>
+      <a href="/v2/servicos.html">Serviços</a>
+      <a href="/v2/contatos.html">Contatos</a>
+      <a href="/parceiros">Clube de Benefícios</a>
+      <a href="/v2/seja-nosso-parceiro.html">Seja Nosso Parceiro</a>
+    </nav>
+
+    <div class="topo__acoes">
+      <a class="topo__link" href="/v2/consulta-boletos.html">2ª via de boleto</a>
+      <a class="topo__btn" href="/v2/cotacao.html">Faça uma cotação</a>
+      <button class="hamb" type="button" aria-expanded="false" aria-label="Abrir menu" aria-controls="gaveta"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="gaveta" id="gaveta" aria-label="Menu">
+  <a href="/v2/">Início</a>
+  <a href="/v2/sobre.html">Sobre</a>
+  <a href="/v2/servicos.html">Serviços</a>
+  <a href="/v2/contatos.html">Contatos</a>
+  <a href="/parceiros">Clube de Benefícios</a>
+  <a href="/v2/seja-nosso-parceiro.html">Seja Nosso Parceiro</a>
+  <a href="/v2/consulta-boletos.html">Consulta de Boletos</a>
+  <a href="/assets/regulamento-interno.pdf">Regulamento</a>
+  <div class="gaveta__pe">
+    <a class="btn btn--primario" href="/v2/cotacao.html">Faça uma cotação</a>
+    <a class="btn btn--vazado" href="tel:08008782311">Ligar 0800 878 2311</a>
+  </div>
+</nav>
+
+<main id="principal">
+
+<!-- ============================================================ HERO -->
+<section class="hero" aria-labelledby="hero-h">
+  <canvas class="hero__cidade" aria-hidden="true"></canvas>
+  <div class="hero__veu" aria-hidden="true"></div>
+  <div class="hero__grao" aria-hidden="true"></div>
+
+  <div class="hero__conteudo">
+    <div class="wrap hero__grade">
+
+      <div>
+        <span class="selo">
+          <span class="selo__ponto" aria-hidden="true"></span>
+          Associação <b>cadastrada na SUSEP</b> · 7 anos de estrada
+        </span>
+
+        <h1 id="hero-h">
+          <span class="linha"><span>Sinta a liberdade</span></span>
+          <span class="linha"><span>de estar <em>protegido</em></span></span>
+        </h1>
+
+        <p class="hero__lede">
+          Do nosso Nordeste para o Brasil. A JRPV é uma associação de socorro mútuo:
+          <b>30 mil motoristas</b> que dividem entre si o custo de proteger uns aos outros,
+          em <b>210 municípios</b> de três estados.
+        </p>
+
+        <div class="hero__acoes">
+          <a class="btn btn--primario btn--g" href="/v2/cotacao.html">
+            Faça uma cotação
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--vazado btn--g" href="/v2/consulta-boletos.html">
+            Consulta de boletos
+          </a>
+        </div>
+      </div>
+
+      <aside class="painel" aria-label="A JRPV em números">
+        <div class="painel__topo">
+          <span class="painel__tit">A JRPV hoje</span>
+          <span class="painel__viva">Dados de 2026</span>
+        </div>
+
+        <div class="painel__lista">
+          <div class="painel__item">
+            <div class="painel__num"><span data-conta="30000">30.000</span><small>+</small></div>
+            <div class="painel__rot">Associados</div>
+          </div>
+          <div class="painel__item">
+            <div class="painel__num"><span data-conta="210">210</span></div>
+            <div class="painel__rot">Municípios atendidos</div>
+          </div>
+          <div class="painel__item">
+            <div class="painel__num"><small>R$</small> <span data-conta="30">30</span><small>M+</small></div>
+            <div class="painel__rot">Já ressarcidos</div>
+          </div>
+          <div class="painel__item">
+            <div class="painel__num"><span data-conta="3">3</span></div>
+            <div class="painel__rot">Estados do Nordeste</div>
+          </div>
+        </div>
+
+        <div class="painel__pe">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 4 6v6c0 4.8 3.3 8.7 8 9.5 4.7-.8 8-4.7 8-9.5V6l-8-3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>O escritório fecha às 18h. <b>A assistência não fecha:</b> 0800 878 2311, qualquer hora.</span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <div class="rolar" aria-hidden="true">
+    <span>Role</span>
+    <span class="rolar__trilho"></span>
+  </div>
+</section>
+
+<!-- ====================================================== O IMPREVISTO -->
+<section class="imprevisto" aria-labelledby="imprev-h">
+  <h2 id="imprev-h" class="so-leitor">O imprevisto, e o que acontece depois</h2>
+
+  <div class="imprevisto__palco">
+    <canvas class="imprevisto__quadro"
+            data-versao="2" data-pasta-d="/v2/seq/d" data-total-d="65"
+            data-pasta-m="/v2/seq/m" data-total-m="51"
+            aria-hidden="true"></canvas>
+    <div class="imprevisto__sombra" aria-hidden="true"></div>
+
+    <div class="imprevisto__texto">
+      <div class="imprevisto__passo">
+        <h2>Um segundo de <span class="alerta">distração</span>.</h2>
+        <p>Pode ter sido o outro. O carro amassado, porém, é o seu.</p>
+      </div>
+      <div class="imprevisto__passo">
+        <h2>E a frente do carro<br>vira prejuízo.</h2>
+        <p>Capô, para-choque, farol, pintura, guincho — e os dias sem o carro para trabalhar.</p>
+      </div>
+      <div class="imprevisto__passo">
+        <h2>Você paga a franquia.<br><span class="ok">A JRPV paga o resto.</span></h2>
+        <p>São 30 mil motoristas dividindo esse risco entre si. É assim que o socorro mútuo funciona.</p>
+      </div>
+      <div class="imprevisto__passo">
+        <h2>E ele volta a ser<br>o que era.</h2>
+        <p>Peça por peça, na oficina credenciada. Já são mais de R$ 30 milhões devolvidos a quem precisou.</p>
+      </div>
+    </div>
+
+    <div class="imprevisto__dica" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v11M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Role e veja o conserto
+    </div>
+
+    <div class="imprevisto__barra" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ========================================================= SERVIÇOS -->
+<section class="secao" aria-labelledby="serv-h">
+  <div class="wrap">
+    <span class="rotulo" data-entra>O que você tem</span>
+    <h2 class="chamada" id="serv-h" data-entra>Proteção que resolve<br>no dia em que dá errado.</h2>
+    <p class="sub" style="margin-top:1.2rem" data-entra>
+      Cobertura para carro, moto e caminhonete, com assistência que atende de madrugada,
+      em feriado e na estrada.
+    </p>
+
+    <div class="cards">
+      <article class="card" data-entra>
+        <span class="card__num" aria-hidden="true">01</span>
+        <span class="card__icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4 6v6c0 4.8 3.3 8.7 8 9.5 4.7-.8 8-4.7 8-9.5V6l-8-3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Roubo e furto</h3>
+        <p class="card__txt">Levaram o carro, a JRPV devolve o valor. Sem letra miúda e sem empurrar com a barriga.</p>
+        <ul class="card__itens">
+          <li>Até 100% do valor do veículo</li>
+          <li>Carro reserva por até 30 dias</li>
+        </ul>
+      </article>
+
+      <article class="card" data-entra>
+        <span class="card__num" aria-hidden="true">02</span>
+        <span class="card__icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 13.5h18M5.5 13.5 7 7.5a2 2 0 0 1 1.9-1.5h6.2A2 2 0 0 1 17 7.5l1.5 6M3 13.5V18h3v-1.5h12V18h3v-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="16" r="1" fill="currentColor"/><circle cx="16.5" cy="16" r="1" fill="currentColor"/></svg>
+        </span>
+        <h3>Colisão e incêndio</h3>
+        <p class="card__txt">Danos parciais ou perda total, e incêndio derivado de colisão entre veículos.</p>
+        <ul class="card__itens">
+          <li>Danos parciais e totais</li>
+          <li>Oficina credenciada</li>
+        </ul>
+      </article>
+
+      <article class="card" data-entra>
+        <span class="card__num" aria-hidden="true">03</span>
+        <span class="card__icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2.5 16.5h2m0 0a2.5 2.5 0 0 0 5 0m-5 0a2.5 2.5 0 0 1 5 0m0 0h6m0 0a2.5 2.5 0 0 0 5 0m-5 0a2.5 2.5 0 0 1 5 0m0 0h1.5v-4l-3-1-2.5-4h-4v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 7.5h-7v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Guincho e assistência</h3>
+        <p class="card__txt">Reboque, pane seca, bateria e troca de pneu, onde quer que o carro tenha parado.</p>
+        <ul class="card__itens">
+          <li>Reboque 24 horas</li>
+          <li>Pane seca e chaveiro</li>
+        </ul>
+      </article>
+
+      <article class="card" data-entra>
+        <span class="card__num" aria-hidden="true">04</span>
+        <span class="card__icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="10.5" r="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5c4 0 7.2 3.2 7.2 7.2 0 5-7.2 11.8-7.2 11.8S4.8 14.7 4.8 9.7c0-4 3.2-7.2 7.2-7.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Rastreamento</h3>
+        <p class="card__txt">Veja onde o carro está em tempo real, pelo celular, a qualquer hora do dia.</p>
+        <ul class="card__itens">
+          <li>Localização em tempo real</li>
+          <li>Alertas de movimentação</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= MAPA -->
+<section class="secao escuro" aria-labelledby="mapa-h">
+  <div class="wrap mapa-bloco">
+    <div class="mapa-palco" data-entra>
+      <svg viewBox="0 0 320 320" data-mapa role="img" aria-label="Mapa com os 210 municípios atendidos em Sergipe, Alagoas e Bahia">
+        <defs>
+          <radialGradient id="brilhoSede">
+            <stop offset="0%" stop-color="#fff" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="mapa-pontos"><circle class="mapa-ponto" cx="210.3" cy="227.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="143.4" cy="93.0" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="167.0" cy="185.5" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="184.7" cy="166.4" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="152.3" cy="152.5" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="180.2" cy="258.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="162.7" cy="231.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="133.9" cy="177.4" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="169.1" cy="93.4" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="233.6" cy="174.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="156.8" cy="196.6" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="103.4" cy="161.9" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="142.6" cy="154.5" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="114.4" cy="216.1" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="219.1" cy="221.2" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="160.3" cy="193.9" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="152.1" cy="102.9" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="240.0" cy="139.9" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="143.4" cy="234.4" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="167.4" cy="222.3" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="167.7" cy="173.7" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="201.3" cy="91.7" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="173.7" cy="181.7" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="135.9" cy="235.3" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="196.6" cy="159.4" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="171.2" cy="255.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="222.0" cy="169.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="186.1" cy="190.5" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="211.9" cy="137.8" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="148.1" cy="173.7" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="192.7" cy="183.0" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="185.7" cy="139.9" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="160.7" cy="157.1" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="177.5" cy="226.3" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="145.4" cy="115.9" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="234.6" cy="169.6" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="197.6" cy="252.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="140.1" cy="185.5" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="117.0" cy="117.2" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="226.0" cy="104.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="203.4" cy="174.4" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="170.9" cy="200.6" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="141.1" cy="210.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="215.2" cy="198.0" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="215.5" cy="132.8" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="172.4" cy="127.2" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="216.6" cy="120.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="211.1" cy="236.7" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="122.9" cy="240.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="120.7" cy="235.6" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="232.5" cy="133.4" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="138.7" cy="141.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="143.7" cy="121.9" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="194.7" cy="206.8" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="226.6" cy="163.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="211.4" cy="146.7" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="104.4" cy="215.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="135.8" cy="215.9" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="235.8" cy="114.0" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="156.8" cy="94.8" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="192.9" cy="224.4" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="235.3" cy="124.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="141.5" cy="193.3" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="182.0" cy="245.9" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="186.7" cy="229.0" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="144.5" cy="198.3" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="115.2" cy="165.8" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="174.2" cy="171.9" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="149.1" cy="258.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="215.8" cy="97.2" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="224.8" cy="235.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="220.8" cy="215.8" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="240.0" cy="172.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="237.2" cy="187.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="186.7" cy="161.3" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="143.9" cy="218.1" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="113.1" cy="205.1" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="120.3" cy="178.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="119.7" cy="184.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="100.6" cy="176.1" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="175.7" cy="216.8" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="235.0" cy="232.8" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="197.4" cy="130.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="191.1" cy="232.9" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="151.3" cy="184.5" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="99.4" cy="169.8" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="134.0" cy="205.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="142.2" cy="85.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="179.3" cy="115.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="127.1" cy="91.6" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="196.7" cy="124.9" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="115.6" cy="171.9" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="206.4" cy="166.1" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="175.2" cy="230.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="167.6" cy="236.7" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="162.5" cy="201.6" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="171.1" cy="167.8" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="197.3" cy="173.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="139.3" cy="168.2" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="222.6" cy="185.2" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="151.7" cy="163.2" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="135.3" cy="100.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="130.2" cy="112.6" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="124.9" cy="97.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="239.8" cy="220.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="127.6" cy="183.5" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="171.5" cy="140.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="182.8" cy="234.1" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="180.0" cy="206.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="199.7" cy="207.3" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="235.0" cy="138.6" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="169.3" cy="154.7" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="205.9" cy="134.3" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="206.2" cy="101.0" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="183.3" cy="97.9" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="198.6" cy="195.4" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="241.3" cy="211.2" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="135.9" cy="199.1" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="182.4" cy="175.1" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="163.1" cy="126.8" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="215.4" cy="192.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="231.6" cy="215.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="150.8" cy="90.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="184.5" cy="109.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="174.2" cy="222.2" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="199.4" cy="247.8" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="133.8" cy="117.4" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="244.6" cy="182.0" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="191.7" cy="96.4" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="188.4" cy="215.1" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="102.4" cy="208.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="174.4" cy="158.5" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="190.4" cy="163.7" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="150.8" cy="124.2" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="123.8" cy="111.6" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="132.4" cy="239.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="107.2" cy="211.9" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="173.4" cy="110.7" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="162.5" cy="164.6" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="184.3" cy="210.8" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="237.3" cy="147.4" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="139.4" cy="112.0" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="215.4" cy="206.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="152.3" cy="144.4" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="131.1" cy="218.8" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="159.1" cy="222.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="172.1" cy="96.9" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="203.6" cy="252.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="236.8" cy="207.3" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="208.0" cy="185.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="207.3" cy="115.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="221.8" cy="180.7" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="176.7" cy="189.4" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="113.3" cy="136.4" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="154.6" cy="118.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="125.8" cy="230.8" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="183.5" cy="117.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="210.6" cy="257.2" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="150.8" cy="211.9" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="116.7" cy="190.0" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="208.1" cy="195.4" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="106.7" cy="139.0" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="228.6" cy="185.0" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="93.7" cy="194.6" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="166.6" cy="105.7" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="105.5" cy="188.7" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="121.3" cy="103.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="243.3" cy="200.4" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="139.5" cy="177.0" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="178.9" cy="155.1" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="100.7" cy="154.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="204.4" cy="206.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="151.1" cy="229.0" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="229.9" cy="158.8" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="123.0" cy="227.3" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="203.3" cy="236.4" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="123.0" cy="148.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="227.3" cy="222.8" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="139.6" cy="125.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="139.1" cy="161.4" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="174.8" cy="242.8" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="195.1" cy="148.1" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="131.4" cy="199.9" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="227.9" cy="135.4" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="243.8" cy="188.4" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="161.3" cy="236.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="125.4" cy="155.0" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="168.0" cy="118.3" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="172.5" cy="226.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="124.4" cy="162.5" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="222.0" cy="203.0" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="210.5" cy="214.5" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="138.4" cy="104.7" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="221.9" cy="230.6" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="157.1" cy="103.6" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="204.7" cy="224.2" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="197.5" cy="102.7" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="221.6" cy="241.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="187.5" cy="151.0" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="224.3" cy="151.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="176.0" cy="136.3" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="145.7" cy="185.8" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="145.1" cy="135.1" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="190.4" cy="90.4" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="165.0" cy="131.6" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="126.0" cy="212.8" r="1.8" style="--o:0.75"/><circle class="mapa-ponto" cx="161.4" cy="258.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="185.2" cy="103.1" r="1.5" style="--o:0.55"/><circle class="mapa-ponto" cx="159.3" cy="147.2" r="2.2" style="--o:0.95"/><circle class="mapa-ponto" cx="248.7" cy="207.1" r="1.5" style="--o:0.55"/></g>
+        <circle cx="158" cy="176" r="26" fill="url(#brilhoSede)" opacity=".5"/>
+        <circle class="mapa-sede" cx="158" cy="176" r="5"/>
+        <text x="158" y="160" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" letter-spacing=".04em">ITABAIANA</text>
+      </svg>
+    </div>
+
+    <div>
+      <span class="rotulo" data-entra>Onde estamos</span>
+      <h2 class="chamada" data-entra>210 municípios.<br>Três estados.</h2>
+      <p class="sub" style="margin-top:1.2rem" data-entra>
+        Começou numa sala de esquina em Itabaiana, em 2019. Hoje a assistência chega
+        ao interior de Sergipe, de Alagoas e da Bahia — onde quase ninguém mais vai.
+      </p>
+
+      <div class="estados" data-entra data-entra-filhos>
+        <div class="estado"><b>Sergipe</b> <span>Matriz em Itabaiana</span></div>
+        <div class="estado"><b>Alagoas</b> <span>Atendimento regional</span></div>
+        <div class="estado"><b>Bahia</b> <span>Atendimento regional</span></div>
+      </div>
+
+      <div class="mapa-legenda" data-entra>
+        <div><i style="background:#fff"></i> Matriz</div>
+        <div><i style="background:#4D94FF"></i> Município atendido</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== BOLETOS -->
+<section class="secao neve" aria-labelledby="bol-h">
+  <div class="wrap boleto-bloco">
+    <div>
+      <span class="rotulo" data-entra>Segunda via</span>
+      <h2 class="chamada" id="bol-h" data-entra>Seu boleto em<br>dez segundos.</h2>
+      <p class="sub" style="margin-top:1.2rem" data-entra>
+        Digite o CPF e pronto: a linha digitável aparece na tela, pronta para colar
+        no aplicativo do banco. Direto do sistema, sem esperar ninguém atender.
+      </p>
+
+      <form class="consulta-rapida" data-consulta-rapida data-entra>
+        <label class="campo-cpf">
+          <span class="so-leitor">CPF do associado</span>
+          <input type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="Digite seu CPF" data-cpf maxlength="14">
+        </label>
+        <button class="btn btn--primario" type="submit">
+          Consultar
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p style="margin-top:.9rem;font-size:.85rem;color:var(--cinza)" data-entra>
+        Consulta ligada ao sistema da associação, em tempo real.
+      </p>
+    </div>
+
+    <div class="boleto-palco" data-entra>
+      <div class="boleto-carta">
+        <div class="boleto-brilho" aria-hidden="true"></div>
+        <div class="boleto-carta__topo">
+          <span class="boleto-carta__logo"><img src="/v2/img/logo.png" alt="" width="26" height="26"> JRPV BRASIL</span>
+          <span class="boleto-carta__sit">Em dia</span>
+        </div>
+        <dl class="boleto-carta__linhas">
+          <div class="boleto-carta__l"><dt>Vencimento</dt><dd>10/12/2026</dd></div>
+          <div class="boleto-carta__l"><dt>Referência</dt><dd>Dezembro / 2026</dd></div>
+          <div class="boleto-carta__l" style="align-items:center">
+            <dt>Valor</dt><dd class="boleto-carta__valor">R$ 189,90</dd>
+          </div>
+        </dl>
+        <div class="boleto-carta__barras" aria-hidden="true"></div>
+        <p class="boleto-carta__codigo">00190.00009 02914.012345 67890.123456 7 98760000018990</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== CHAMADA -->
+<section class="secao">
+  <div class="wrap">
+    <div class="fecho" data-entra>
+      <h2>Quanto custa proteger<br>o seu carro?</h2>
+      <p>
+        A cotação é individual e leva dois minutos. Diga qual é o veículo e a gente
+        volta com o valor — sem compromisso nenhum.
+      </p>
+      <div class="fecho__acoes">
+        <a class="btn btn--claro btn--g" href="/v2/cotacao.html">
+          Faça uma cotação
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--vazado btn--g" href="tel:08008782311">Ligar 0800 878 2311</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========================================================== RODAPÉ -->
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__topo">
+      <div>
+        <a class="marca" href="/v2/">
+          <img src="/v2/img/logo.png" alt="" width="42" height="42">
+          <span class="marca__txt">
+            <span class="marca__nome" style="color:#fff">JRPV <b style="color:#4D94FF">BRASIL</b></span>
+            <span class="marca__sub" style="color:rgba(255,255,255,.55)">Proteção Patrimonial</span>
+          </span>
+        </a>
+        <p class="rodape__lede">
+          Associação de socorro mútuo fundada em 2019, em Itabaiana, Sergipe.
+          Cadastrada na SUSEP.
+        </p>
+      </div>
+
+      <div>
+        <h4>A associação</h4>
+        <ul>
+          <li><a href="/v2/sobre.html">Sobre a JRPV</a></li>
+          <li><a href="/v2/servicos.html">Serviços</a></li>
+          <li><a href="/parceiros">Clube de Benefícios</a></li>
+          <li><a href="/v2/seja-nosso-parceiro.html">Seja nosso parceiro</a></li>
+          <li><a href="/assets/regulamento-interno.pdf">Regulamento interno</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Associado</h4>
+        <ul>
+          <li><a href="/v2/consulta-boletos.html">Segunda via de boleto</a></li>
+          <li><a href="/v2/cotacao.html">Fazer uma cotação</a></li>
+          <li><a href="/v2/contatos.html">Falar com a gente</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Assistência 24 horas</h4>
+        <a class="rodape__fone" href="tel:08008782311">
+          <span>
+            <small>Ligação gratuita</small>
+            0800 878 2311
+          </span>
+        </a>
+        <ul style="margin-top:1.2rem">
+          <li><span>Rua Padre Sebastião Pedrosa de Góis, 99</span></li>
+          <li><span>Itabaiana — Sergipe</span></li>
+          <li><span>Escritório: seg a sex, 8h às 18h</span></li>
+          <li><a href="mailto:contato@jrpvbrasil.com">contato@jrpvbrasil.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rodape__legal">
+      <span>© 2026 JRPV BRASIL Proteção Patrimonial</span>
+      <span>A JRPV é uma associação de socorro mútuo, não é seguradora.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5579999999999" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+</a>
+
+</body>
+</html>

@@ -5,3 +5,9 @@ node_modules/
 
 # ferramentas locais, nao fazem parte do site
 _*.cjs
+
+# material bruto da animacao: o que o site usa sao os quadros em v2/seq
+colisao*.mp4
+
+# redesenho antigo, descartado — fica em disco mas nao vai para o repo
+site/
