@@ -310,14 +310,22 @@ function zapInteligente() {
 
 /* --------------------------------------------------------------- natal */
 
-/* A camada de Natal so e baixada se o <html> tiver data-natal. Em
-   janeiro basta tirar o atributo: este import nunca acontece e o
-   navegador nem chega a pedir o arquivo. */
+/* O Natal so e baixado se o <html> tiver data-natal. Em janeiro basta
+   tirar o atributo: este import nunca acontece e o navegador nem chega
+   a pedir o arquivo.
+
+   O Papai Noel em pixel (natal.js) saiu da pagina: desenhado em
+   quadradinhos ele virava Lego, e Lego nao e o tom da marca. Ficou o
+   arquivo, fora do caminho. No lugar dele entra a janela embaçada —
+   o mesmo quadro do heroi virando vidro, com o bafo e o JRPV escrito
+   com o dedo. */
 function camadaDeNatal() {
   if (!document.documentElement.hasAttribute('data-natal')) return;
+  const quadro = document.querySelector('[data-quadro]');
+  if (!quadro) return;
   const carregar = () => {
-    import('./natal.js')
-      .then(m => m.iniciarNatal({ reduzido }))
+    import('./vidro.js')
+      .then(m => m.iniciarVidro(quadro, { reduzido }))
       .catch(() => {});
   };
   if ('requestIdleCallback' in window) requestIdleCallback(carregar, { timeout: 3000 });

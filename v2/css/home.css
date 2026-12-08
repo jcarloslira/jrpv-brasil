@@ -585,3 +585,37 @@
   .parceiro { flex-basis: 200px; }
   .prateleira__fita { animation-duration: 42s; }
 }
+
+/* ---------- a janela embaçada do heroi (Natal) ----------
+   Mora dentro do .hero__quadro, por cima do que estiver correndo la
+   atras. O desfoque e o gelo sao duas camadas: o desfoque e CSS e
+   pega o conteudo de tras; o gelo e canvas e e o que o dedo limpa. */
+.vidro {
+  position: absolute; inset: 0; z-index: 3;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.1s var(--saida);
+}
+.vidro--esta { opacity: 1; }
+
+.vidro__turvo {
+  position: absolute; inset: 0;
+  backdrop-filter: blur(3.5px) saturate(85%) brightness(108%);
+  -webkit-backdrop-filter: blur(3.5px) saturate(85%) brightness(108%);
+  /* sem backdrop-filter o vidro some; este veu de leite segura a
+     sensacao de janela nos navegadores que nao tem o filtro */
+  background: rgba(226, 238, 255, .08);
+}
+.vidro__gelo {
+  position: absolute; inset: 0;
+  display: block;
+  width: 100%; height: 100%;
+}
+
+/* A janela so aceita o dedo enquanto esta na tela: fora disso ela
+   nao pode roubar o clique de nada que esteja por baixo. */
+.vidro { pointer-events: none; }
+.vidro--esta { pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) { .vidro { display: none; } }
