@@ -424,6 +424,59 @@ function paralaxe() {
   });
 }
 
+/* ----------------------------------------------------- flutuante do zap */
+
+/* O botao do WhatsApp entra quando o heroi sai da tela, e some de novo
+   enquanto a pessoa esta jogando — nada pode ficar por cima do jogo. */
+function zapInteligente() {
+  const zap = document.querySelector('.zap');
+  const heroi = document.querySelector('.hero');
+  if (!zap || !heroi || !('IntersectionObserver' in window)) return;
+
+  zap.classList.add('zap--gerido');
+
+  const decidir = passouDoHeroi => {
+    const jogando = document.querySelector('[data-jogo]')?.classList.contains('jogo--ativo');
+    zap.classList.toggle('esta', passouDoHeroi && !jogando);
+  };
+
+  let fora = false;
+  new IntersectionObserver(([e]) => { fora = !e.isIntersecting; decidir(fora); },
+    { threshold: 0.12 }).observe(heroi);
+
+  /* quando o jogo liga ou desliga, o botao acompanha */
+  const jogo = document.querySelector('[data-jogo]');
+  if (jogo) new MutationObserver(() => decidir(fora))
+    .observe(jogo, { attributes: true, attributeFilter: ['class'] });
+}
+
+/* ------------------------------------------------------------- o jogo */
+
+/* O JRPV Rush so e baixado se existir o quadro na pagina — as paginas
+   internas nao pagam por ele. E e carregado depois da primeira pintura,
+   para nao disputar banda com o texto e os botoes do heroi, que sao o
+   que a pessoa precisa ver primeiro. */
+function heroiJogavel() {
+  const alvo = document.querySelector('[data-jogo]');
+  if (!alvo) return;
+
+  const carregar = () => {
+    import('./jogo.js')
+      .then(m => m.iniciarJogo(alvo, { reduzido }))
+      .catch(() => {
+        /* se o modulo nao vier, o heroi nao pode ficar num buraco preto:
+           volta o filme da cidade, que e o que havia antes. */
+        alvo.outerHTML =
+          '<video autoplay loop muted playsinline poster="/v2/img/logo.png" ' +
+          'aria-hidden="true" tabindex="-1">' +
+          '<source src="/assets/videos/animacao-hero.mp4" type="video/mp4"></video>';
+      });
+  };
+
+  if ('requestIdleCallback' in window) requestIdleCallback(carregar, { timeout: 1200 });
+  else setTimeout(carregar, 300);
+}
+
 /* ------------------------------------------------------------- arranque */
 
 function iniciar() {
@@ -442,6 +495,8 @@ function iniciar() {
   mapaVivo();
   paralaxe();
   quadroVivo();
+  heroiJogavel();
+  zapInteligente();
 
   if (temGsap()) ScrollTrigger.refresh();
 }

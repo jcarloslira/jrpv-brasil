@@ -394,3 +394,146 @@
 }
 
 
+
+/* ============================================================
+   JRPV RUSH — o jogo do heroi
+   Mora dentro do .hero__quadro, no lugar exato onde estava o video,
+   com a mesma proporcao: trocar um pelo outro nao mexe o layout.
+   O HUD e os paineis sao HTML, nao canvas — texto de interface tem
+   que ser Inter de verdade, nitida, selecionavel e lida por leitor
+   de tela; so o mundo do jogo e desenhado em pixel.
+   ============================================================ */
+.jogo {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--azul-noite);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.jogo__tela {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* e pixel art: o navegador nao pode borrar ao esticar */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: pan-y;          /* rolar a pagina continua funcionando */
+  cursor: default;
+}
+.jogo--ativo .jogo__tela { cursor: pointer; }
+
+/* ---------- placar ---------- */
+.jogo__hud {
+  position: absolute; inset: 0 0 auto 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .75rem;
+  padding: .6rem .75rem;
+  font-size: .8rem; line-height: 1;
+  color: #fff;
+  background: linear-gradient(to bottom, rgba(0, 20, 51, .72), transparent);
+  pointer-events: none;
+}
+.jogo__km { font-variant-numeric: tabular-nums; letter-spacing: .01em; opacity: .9; }
+.jogo__km b { font-size: 1.05rem; font-weight: 800; }
+
+.jogo__escudos { display: inline-flex; gap: .28rem; }
+.jogo__escudo {
+  width: 11px; height: 13px;
+  background: rgba(255, 255, 255, .18);
+  clip-path: polygon(50% 0, 100% 22%, 100% 62%, 50% 100%, 0 62%, 0 22%);
+  transition: background .25s var(--saida), transform .3s var(--mola);
+}
+.jogo__escudo.esta { background: var(--azul-claro); transform: scale(1.12); }
+
+
+/* O atributo hidden tem que vencer o display destes dois blocos. Sem
+   isto o placar aparece no modo demo e o painel de fim de jogo fica
+   invisivel por cima da tela, comendo o clique do botao Jogar. */
+.jogo__hud[hidden],
+.jogo__fim[hidden] { display: none; }
+
+/* ---------- convite ---------- */
+.jogo__convite {
+  position: absolute; inset: 0; z-index: 4;
+  display: grid; place-content: center; gap: .6rem; justify-items: center;
+  background: radial-gradient(ellipse at center, rgba(0, 20, 51, .34), rgba(0, 20, 51, .62));
+  transition: opacity .4s var(--saida);
+}
+.jogo--ativo .jogo__convite { opacity: 0; pointer-events: none; }
+
+.jogo__botao {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .72rem 1.4rem;
+  border: 0; border-radius: 100px;
+  background: #fff; color: var(--azul);
+  font: 700 .95rem/1 var(--fonte);
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6);
+  transition: transform .3s var(--mola), box-shadow .3s var(--saida);
+}
+.jogo__botao svg { width: 18px; height: 18px; }
+.jogo__botao:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .7); }
+.jogo__botao:active { transform: translateY(0) scale(.98); }
+.jogo__botao:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 3px; }
+
+/* A dica mora no rodape do quadro, nao no meio: centralizada ela caia
+   em cima do carro e das faixas da pista. */
+.jogo__dica {
+  position: absolute; left: 0; right: 0; bottom: .55rem;
+  margin: 0; padding: 0 .75rem;
+  text-align: center;
+  font-size: .72rem; letter-spacing: .04em; text-transform: lowercase;
+  color: rgba(255, 255, 255, .78);
+  text-shadow: 0 1px 6px rgba(0, 20, 51, .9);
+}
+
+/* ---------- fim de jogo ---------- */
+.jogo__fim {
+  position: absolute; inset: 0; z-index: 5;
+  display: grid; place-content: center; justify-items: center;
+  gap: .45rem;
+  padding: 1rem;
+  text-align: center;
+  background: rgba(0, 20, 51, .9);
+  opacity: 0;
+  transition: opacity .45s var(--saida);
+}
+.jogo__fim.esta { opacity: 1; }
+.jogo__fim > * {
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform .55s var(--mola), opacity .45s var(--saida);
+}
+.jogo__fim.esta > * { transform: none; opacity: 1; }
+.jogo__fim.esta > :nth-child(2) { transition-delay: .07s; }
+.jogo__fim.esta > :nth-child(3) { transition-delay: .13s; }
+.jogo__fim.esta > :nth-child(4) { transition-delay: .19s; }
+
+.jogo__fim-olho {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;
+  letter-spacing: -.03em; color: #fff;
+}
+.jogo__fim-texto {
+  margin: 0; max-width: 34ch;
+  font-size: .92rem; line-height: 1.5; color: var(--azul-100);
+}
+.jogo__fim-placar {
+  margin: .2rem 0 .5rem;
+  font-size: .78rem; color: rgba(255, 255, 255, .6);
+  font-variant-numeric: tabular-nums;
+}
+.jogo__fim-placar b { font-size: 1rem; color: #fff; font-weight: 800; }
+
+.jogo__fim-acoes { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+.jogo__fim-acoes .btn { padding: .7rem 1.25rem; font-size: .88rem; }
+
+/* No celular o quadro e pequeno: o painel precisa caber sem apertar */
+@media (max-width: 560px) {
+  .jogo__fim { gap: .3rem; padding: .75rem; }
+  .jogo__fim-texto { font-size: .82rem; }
+  .jogo__fim-acoes { width: 100%; }
+  .jogo__fim-acoes .btn { flex: 1 1 10rem; justify-content: center; }
+}

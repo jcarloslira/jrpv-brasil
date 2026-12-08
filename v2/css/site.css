@@ -414,7 +414,26 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   box-shadow: 0 10px 30px -8px rgba(37, 211, 102, .6);
   transition: transform .45s var(--mola), box-shadow .45s var(--mola);
 }
-.zap:hover { transform: scale(1.09) rotate(6deg); box-shadow: 0 16px 40px -10px rgba(37, 211, 102, .8); }
+.zap.esta:hover { transform: scale(1.09) rotate(6deg); box-shadow: 0 16px 40px -10px rgba(37, 211, 102, .8); }
+
+/* O flutuante so entra depois do heroi.
+   Dois motivos: no heroi ja existem dois botoes grandes, entao ele so
+   polui; e no celular ele caia exatamente em cima do jogo, que e o
+   mesmo defeito do site no ar. A classe .zap--gerido so e posta pelo
+   site.js — sem JavaScript o botao continua visivel desde o inicio,
+   que e o comportamento seguro. */
+.zap--gerido {
+  transform: translateY(150%) scale(.8);
+  opacity: 0;
+  pointer-events: none;
+}
+.zap--gerido::after { animation: none; }
+.zap--gerido.esta {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.zap--gerido.esta::after { animation: pulso 2.6s ease-out infinite; }
 .zap svg { width: 29px; height: 29px; }
 .zap::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
