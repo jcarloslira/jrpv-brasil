@@ -119,7 +119,7 @@ const rodape = () => `
 </a>`;
 
 const molde = ({ arquivo, titulo, descricao, atual, css = [], js = [], conteudo }) => `<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-natal>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

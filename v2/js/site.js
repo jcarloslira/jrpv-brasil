@@ -477,6 +477,22 @@ function heroiJogavel() {
   else setTimeout(carregar, 300);
 }
 
+/* --------------------------------------------------------------- natal */
+
+/* A camada de Natal so e baixada se o <html> tiver data-natal. Em
+   janeiro basta tirar o atributo: este import nunca acontece e o
+   navegador nem chega a pedir o arquivo. */
+function camadaDeNatal() {
+  if (!document.documentElement.hasAttribute('data-natal')) return;
+  const carregar = () => {
+    import('./natal.js')
+      .then(m => m.iniciarNatal({ reduzido }))
+      .catch(() => {});
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(carregar, { timeout: 3000 });
+  else setTimeout(carregar, 1500);
+}
+
 /* ------------------------------------------------------------- arranque */
 
 function iniciar() {
@@ -497,6 +513,7 @@ function iniciar() {
   quadroVivo();
   heroiJogavel();
   zapInteligente();
+  camadaDeNatal();
 
   if (temGsap()) ScrollTrigger.refresh();
 }

@@ -655,3 +655,26 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   font-size: .78rem; color: var(--cinza);
 }
 .pergunta__fonte a { color: var(--azul); font-weight: 600; }
+
+/* ------------------------------------------------------------------
+   Camada de Natal — a tela onde as cenas acontecem.
+
+   Fica acima do conteudo e abaixo do cabecalho (100), da gaveta (99)
+   e do botao do WhatsApp (90), entao o Papai Noel passa POR TRAS da
+   barra do topo e nunca cobre nada clicavel.
+
+   Para desligar em janeiro: tire data-natal do <html>. Este bloco
+   pode ficar — sem o atributo nenhuma tela e criada.
+------------------------------------------------------------------ */
+.natal {
+  position: fixed; inset: 0; z-index: 80;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+  opacity: 0; transition: opacity .5s ease;
+}
+.natal--ativa { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .natal { display: none; }
+}
