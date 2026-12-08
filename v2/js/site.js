@@ -325,9 +325,13 @@ function camadaDeNatal() {
      fica atras do vidro, texto e botoes incluidos */
   const heroi = document.querySelector('.hero');
   if (!heroi) return;
+  /* o filme do Papai Noel e opcional: em economia de dados a cena
+     roda so com o gelo, o bafo e as letras, que nao pesam nada */
+  const economia = navigator.connection && navigator.connection.saveData === true;
+  const noel = economia ? null : heroi.querySelector('[data-noel]');
   const carregar = () => {
     import('./vidro.js')
-      .then(m => m.iniciarVidro(heroi, { reduzido }))
+      .then(m => m.iniciarVidro(heroi, { reduzido, noel }))
       .catch(() => {});
   };
   if ('requestIdleCallback' in window) requestIdleCallback(carregar, { timeout: 3000 });

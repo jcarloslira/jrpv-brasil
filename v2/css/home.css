@@ -628,3 +628,74 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .vidro { display: none; } }
+
+/* ---------- o Papai Noel atras do vidro ----------
+
+   A ideia do Jean: a primeira tela inteira vira uma janela e atras
+   dela passa o Papai Noel. Entao ele nao mora num cantinho — ele
+   ocupa a tela toda, do tamanho de quem esta encostado no vidro.
+
+   Por que ele fica ACIMA da camada de gelo (z 7, contra z 6 do
+   vidro) e nao atras: o gelo e branco e cobre a tela inteira; posto
+   atras dele, o Papai Noel sumia num borrao claro. Entao o vidro
+   dele e feito aqui, e e so dele — borrao de 3 px, dessaturacao,
+   opacidade baixa e um veu branco por cima. O olho le a mesma coisa
+   (alguem do outro lado do vidro) e a gente controla quanto aparece.
+
+   A mascara centra o peso dele na direita e embaixo e dissolve o
+   canto de cima a esquerda, que e onde mora o titulo: o "Sinta a
+   liberdade" continua legivel com ele na tela. */
+.hero__noel {
+  position: absolute; inset: 0; z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s var(--saida);
+}
+.hero__noel--esta { opacity: 1; }
+
+.hero__noel video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  /* o zoom so tira a moldura da janela filmada: a tela ja e a janela */
+  transform: scale(1.14);
+  opacity: .6;
+  filter: blur(3px) saturate(.82) contrast(.94) brightness(1.06);
+  -webkit-mask-image: radial-gradient(118% 124% at 64% 64%, #000 26%, rgba(0, 0, 0, .34) 60%, transparent 92%);
+  mask-image: radial-gradient(118% 124% at 64% 64%, #000 26%, rgba(0, 0, 0, .34) 60%, transparent 92%);
+}
+
+/* o veu: o branco que o vidro poe na frente de quem esta la fora */
+.hero__noel::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(226, 238, 255, .10) 0%, rgba(226, 238, 255, .20) 100%);
+  pointer-events: none;
+}
+
+/* no celular a tela e alta e estreita. Com object-fit: cover o
+   navegador cortaria as laterais inteiras e sobraria uma tira do
+   meio do rosto — vira mancha, nao vira Papai Noel. Entao aqui o
+   filme deixa de cobrir a tela e vira uma faixa da largura toda,
+   na altura certa: entre o texto e os dois botoes. A mascara come
+   as duas beiradas, para a faixa nao virar uma tarja. */
+@media (max-width: 760px) {
+  .hero__noel video {
+    inset: 34% 0 auto 0;
+    width: 100%; height: auto;
+    transform: scale(1.3);
+    opacity: .66;
+    filter: blur(2.4px) saturate(.84) contrast(.94) brightness(1.06);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .hero__noel { display: none; } }
+
+/* depois do bafo ele afunda no embaçado e vira sombra: e nesse
+   buraco que o dedo escreve JRPV. Se ele ficasse em cima com a
+   mesma forca, as letras nao apareceriam — a camada dele passa
+   justamente por cima do gelo que o dedo limpou. */
+.hero__noel--sumindo video { opacity: .14; }
+.hero__noel video { transition: opacity 1.1s var(--saida); }

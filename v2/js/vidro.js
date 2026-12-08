@@ -114,6 +114,26 @@ export function iniciarVidro(hospede, opcoes = {}) {
   const reduzido = opcoes.reduzido === true;
   if (reduzido || !hospede) return { abrir() {}, desligar() {} };
 
+  /* ---------------- o filme do Papai Noel ----------------
+
+     Quando ele esta na pagina, o relogio da cena passa a ser o dele.
+     O take tem 10 s e e um so, sem corte: ele sobe, olha para os
+     lados, percebe que foi visto, se esconde, volta, cola a cara no
+     vidro e da o bafo por volta dos 6,6 s. E por isso que a espera
+     vira 6,6 s aqui — o embaçado do codigo tem que comecar no sopro
+     dele, nao antes. Sem filme, a cena e so o vidro e a espera volta
+     a ser 1 s, como era.
+
+     O arquivo so e baixado na primeira passada: enquanto a cena nao
+     chega, o video fica sem src. */
+  const noel = opcoes.noel || null;
+  const filme = noel ? noel.querySelector('video') : null;
+  const ESPERA = filme ? 6.6 : T_ESPERA;
+  const FIM = ESPERA + T_BAFO + T_PAUSA + T_ESCRITA + T_ORGULHO + T_VOLTA;
+  let saiu = false;
+  let afundou = false;
+  let inicio = 0;
+
   /* ---------------- o DOM ---------------- */
 
   const camada = document.createElement('div');
@@ -271,20 +291,24 @@ export function iniciarVidro(hospede, opcoes = {}) {
     zerar();
   }
 
-  function passo(dt) {
-    t += dt;
+  /* o relogio da cena e o relogio de parede, nao a soma dos quadros:
+     num celular que engasga, ou com o navegador segurando o rAF, a
+     soma atrasa e a cena desencontra do filme — o bafo do Papai Noel
+     acontecia antes do embaçado chegar. */
+  function passo(dt, tAgora) {
+    t = tAgora;
     quadros++;
 
     /* 1. o bafo, abrindo do centro */
-    if (t > T_ESPERA && t < T_ESPERA + T_BAFO) {
-      const k = (t - T_ESPERA) / T_BAFO;
+    if (t > ESPERA && t < ESPERA + T_BAFO) {
+      const k = (t - ESPERA) / T_BAFO;
       const cx = caixaDaPalavra();
       const raio = Math.max(cx.total * 0.62, Math.min(L, A) * 0.34) * (0.5 + k * 0.8);
       embacar(L / 2, cx.y0 + cx.alt * 0.5, raio, 0.032 * (1 - k * 0.3) * (dt * 60));
     }
 
     /* 2. o dedo escrevendo */
-    const t0 = T_ESPERA + T_BAFO + T_PAUSA;
+    const t0 = ESPERA + T_BAFO + T_PAUSA;
     if (t > t0 && escrito < 1) {
       const alvo = Math.min(1, (t - t0) / T_ESCRITA);
       /* anda do ponto anterior ate o novo em passos pequenos: pular
@@ -301,9 +325,25 @@ export function iniciarVidro(hospede, opcoes = {}) {
     /* 3. o gelo voltando e tomando as letras.
        A cada terceiro quadro, com o triplo da forca: o olho nao ve a
        diferenca e o celular agradece. */
-    if (t > T_FIM - T_VOLTA && quadros % 3 === 0) rebater(0.019);
+    if (t > FIM - T_VOLTA && quadros % 3 === 0) rebater(0.019);
 
-    if (t > T_FIM) {
+    /* acabado o bafo, ele afunda no embaçado e vira sombra. Nao e
+       so estetica: a camada dele passa por cima do gelo, entao se
+       ele ficasse com a mesma forca as letras que o dedo limpa nao
+       apareceriam. O dedo que escreve e o dele. */
+    if (!afundou && noel && t > ESPERA + T_BAFO) {
+      afundou = true;
+      noel.classList.add('hero__noel--sumindo');
+    }
+
+    /* ele sai junto com o gelo que volta: quando o vidro fecha, ja
+       nao ha mais ninguem do outro lado */
+    if (!saiu && noel && t > FIM - T_VOLTA) {
+      saiu = true;
+      noel.classList.remove('hero__noel--esta');
+    }
+
+    if (t > FIM) {
       parar();
       proxima = 110 + Math.random() * 70;
     }
@@ -315,21 +355,38 @@ export function iniciarVidro(hospede, opcoes = {}) {
     if (!rodando) return;
     const dt = Math.min(0.05, (agora - ultimo) / 1000) || 0.016;
     ultimo = agora;
-    passo(dt);
+    passo(dt, (agora - inicio) / 1000);
     requestAnimationFrame(laco);
   }
 
   function parar() {
     rodando = false;
     camada.classList.remove('vidro--esta');
+    if (noel) {
+      noel.classList.remove('hero__noel--esta');
+      noel.classList.remove('hero__noel--sumindo');
+      if (filme) filme.pause();
+    }
   }
 
   function abrir() {
     if (rodando) return;
     rodando = true;
+    saiu = false;
+    afundou = false;
     zerar();
     camada.classList.add('vidro--esta');
+    if (filme) {
+      /* primeira passada: so agora o arquivo e pedido */
+      if (!filme.getAttribute('src')) filme.setAttribute('src', filme.dataset.src);
+      try { filme.currentTime = 0; } catch (e) {}
+      noel.classList.remove('hero__noel--sumindo');
+      noel.classList.add('hero__noel--esta');
+      const p = filme.play();
+      if (p && p.catch) p.catch(() => {});
+    }
     ultimo = performance.now();
+    inicio = ultimo;
     requestAnimationFrame(laco);
   }
 
