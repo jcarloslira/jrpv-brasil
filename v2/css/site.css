@@ -255,7 +255,15 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 
 .marca { display: flex; align-items: center; gap: .6rem; flex: none; }
-.marca img { width: 38px; height: 38px; transition: transform .5s var(--mola); }
+.marca img {
+  /* O arquivo tem 466x139: a marca ocupa so o quadrado da esquerda, o resto
+     e o letreiro em branco, invisivel no cabecalho branco. Forcado em 38x38
+     o desenho inteiro era espremido e a marca virava um risco vertical.
+     cover + left recorta exatamente o quadrado. */
+  width: 38px; height: 38px;
+  object-fit: cover; object-position: left center;
+  transition: transform .5s var(--mola);
+}
 .marca:hover img { transform: rotate(-8deg) scale(1.06); }
 .marca__txt { line-height: 1.05; }
 .marca__nome {
