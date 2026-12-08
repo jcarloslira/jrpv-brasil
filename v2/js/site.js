@@ -321,11 +321,13 @@ function zapInteligente() {
    com o dedo. */
 function camadaDeNatal() {
   if (!document.documentElement.hasAttribute('data-natal')) return;
-  const quadro = document.querySelector('[data-quadro]');
-  if (!quadro) return;
+  /* a janela e a primeira tela inteira, nao so o quadro: o heroi todo
+     fica atras do vidro, texto e botoes incluidos */
+  const heroi = document.querySelector('.hero');
+  if (!heroi) return;
   const carregar = () => {
     import('./vidro.js')
-      .then(m => m.iniciarVidro(quadro, { reduzido }))
+      .then(m => m.iniciarVidro(heroi, { reduzido }))
       .catch(() => {});
   };
   if ('requestIdleCallback' in window) requestIdleCallback(carregar, { timeout: 3000 });

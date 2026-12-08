@@ -1,24 +1,36 @@
 /* ------------------------------------------------------------------
-   O VIDRO EMBAÇADO DO HERÓI
+   O VIDRO EMBAÇADO — a primeira tela inteira vira uma janela
 
-   O quadro do heroi vira uma janela. Por tras dela corre o que ja
-   corria (a animacao da cidade; no Natal, o Papai Noel filmado).
-   Por cima, uma camada de gelo em canvas.
-
-   A cena: o gelo esta leve, o bafo chega e embaça de verdade, e um
-   dedo escreve JRPV no embaçado. Depois o gelo volta devagar, as
-   letras somem, e a janela espera a proxima vez.
+   O heroi inteiro (texto, botoes, quadro, tudo) passa a estar atras
+   de um vidro frio. Vem o bafo, o vidro embaça de verdade, e um dedo
+   escreve JRPV no embaçado. Depois o gelo volta devagar, as letras
+   somem e a tela fica limpa de novo.
 
    Por que o bafo e as letras sao codigo e nao video: letra em video
-   de IA sai torta, sai com um R ao contrario, sai JPRV. Aqui o J, o
-   R, o P e o V sao tracados que eu desenho — saem certos nas duas mil
-   vezes que a pagina abrir. E o vidro, de quebra, e o melhor disfarce
-   que existe para o que vier filmado atras dele: o embaçado perdoa o
-   defeito que a IA deixa no rosto.
+   de IA sai torta, sai com o R ao contrario, sai JPRV. Aqui o J, o R,
+   o P e o V sao tracados desenhados ponto a ponto, na ordem em que a
+   mao escreveria — saem certos nas duas mil vezes que a pagina abrir.
+   E o vidro e o melhor disfarce que existe para o que vier filmado
+   atras dele: o embaçado perdoa o defeito que a IA deixa no rosto.
 
-   Quem passar o dedo ou o mouse no quadro tambem limpa o vidro. Isso
-   nao estava no pedido; esta aqui porque e a primeira coisa que a mao
-   da pessoa tenta fazer quando ve um vidro embaçado na tela.
+   O que "otimizado" quis dizer aqui, ponto a ponto:
+
+     - a camada nunca rouba clique. E pointer-events: none o tempo
+       todo, e o dedo que limpa o vidro e lido na janela, nao nela.
+       O botao de cotacao continua clicavel com a tela embaçada.
+     - a textura do gelo e desenhada uma vez, em 480 px de largura, e
+       esticada. Gelo e borrado: ninguem ve a diferenca, e sao dezenas
+       de milhares de pontinhos a menos numa tela de 1440.
+     - o canvas e no maximo 1,5x, nao 2x: numa tela inteira isso e
+       quase metade dos pixels, e de novo, gelo e borrado.
+     - o gelo volta a cada terceiro quadro, com o triplo da forca. Dar
+       um drawImage de tela cheia 60 vezes por segundo e o tipo de
+       coisa que faz celular velho engasgar.
+     - fora da tela, com a aba escondida ou em prefers-reduced-motion,
+       nao roda nada — nem o relogio.
+     - a cena dura 12 segundos e volta a cada 2 ou 3 minutos. Vidro
+       embaçado e graca; vidro embaçado o tempo todo e um site que
+       nao deixa ler.
 
    Referencias da tecnica (canvas + destination-out + backdrop-filter):
      github.com/Rajath-KR/foggyglass
@@ -55,6 +67,8 @@ const LETRAS = {
   ],
 };
 
+const PALAVRA = ['J', 'R', 'P', 'V'];
+
 /* Comprimento de um traco, para o dedo andar sempre na mesma
    velocidade: sem isto a letra V (dois tracos longos) sai rapida e o
    P (um traco curto) sai lenta, e a escrita perde o ritmo de mao. */
@@ -66,9 +80,7 @@ function comprimento(pontos) {
   return t;
 }
 
-/* Ponto a uma fracao do traco (0 a 1), com os cantos arredondados
-   por uma media simples entre os vizinhos — e o que tira o aspecto
-   de poligono e deixa com cara de letra escrita. */
+/* Ponto a uma fracao do traco, de 0 a 1. */
 function noTraco(pontos, f) {
   const total = comprimento(pontos);
   let alvo = total * Math.max(0, Math.min(1, f));
@@ -84,8 +96,23 @@ function noTraco(pontos, f) {
   return pontos[pontos.length - 1];
 }
 
-export function iniciarVidro(quadro, opcoes = {}) {
+/* Os tempos da cena, em segundos. A ordem e a que o Jean descreveu:
+   o bafo, a pausa de quem olha o que fez, a escrita, o orgulho, e o
+   gelo tomando tudo de volta. */
+const T_ESPERA  = 1.0;
+const T_BAFO    = 1.4;
+const T_PAUSA   = 0.4;
+const T_ESCRITA = 2.4;
+const T_ORGULHO = 2.6;
+const T_VOLTA   = 4.5;
+const T_FIM = T_ESPERA + T_BAFO + T_PAUSA + T_ESCRITA + T_ORGULHO + T_VOLTA;
+
+/* a textura e desenhada neste tamanho e esticada para a tela */
+const TEX_L = 480;
+
+export function iniciarVidro(hospede, opcoes = {}) {
   const reduzido = opcoes.reduzido === true;
+  if (reduzido || !hospede) return { abrir() {}, desligar() {} };
 
   /* ---------------- o DOM ---------------- */
 
@@ -93,7 +120,6 @@ export function iniciarVidro(quadro, opcoes = {}) {
   camada.className = 'vidro';
   camada.setAttribute('aria-hidden', 'true');
 
-  /* o desfoque do vidro: so ele ja da a sensacao de janela */
   const turvo = document.createElement('div');
   turvo.className = 'vidro__turvo';
 
@@ -101,38 +127,35 @@ export function iniciarVidro(quadro, opcoes = {}) {
   tela.className = 'vidro__gelo';
 
   camada.append(turvo, tela);
-  quadro.appendChild(camada);
+  hospede.appendChild(camada);
 
   const ctx = tela.getContext('2d');
   let L = 0, A = 0;
 
-  /* a textura do gelo, desenhada uma vez e reaproveitada: redesenhar
-     o granulado a cada quadro custaria caro e nao mudaria nada */
   const textura = document.createElement('canvas');
   const tctx = textura.getContext('2d');
 
   function montarTextura() {
-    textura.width = L; textura.height = A;
-    tctx.clearRect(0, 0, L, A);
+    const h = Math.max(60, Math.round(TEX_L * (A / Math.max(1, L))));
+    textura.width = TEX_L; textura.height = h;
+    tctx.clearRect(0, 0, TEX_L, h);
 
     /* base: branco azulado, mais denso nas bordas, como vidro de
        verdade — o centro sempre embaça menos */
-    const g = tctx.createRadialGradient(L / 2, A / 2, Math.min(L, A) * 0.12,
-                                        L / 2, A / 2, Math.max(L, A) * 0.72);
-    g.addColorStop(0, 'rgba(226,238,255,.54)');
-    g.addColorStop(1, 'rgba(208,228,255,.88)');
+    const g = tctx.createRadialGradient(TEX_L / 2, h / 2, Math.min(TEX_L, h) * 0.1,
+                                        TEX_L / 2, h / 2, Math.max(TEX_L, h) * 0.75);
+    g.addColorStop(0, 'rgba(226,238,255,.50)');
+    g.addColorStop(1, 'rgba(206,226,255,.86)');
     tctx.fillStyle = g;
-    tctx.fillRect(0, 0, L, A);
+    tctx.fillRect(0, 0, TEX_L, h);
 
-    /* granulado: pontos claros e escuros, para o gelo nao ser uma
-       chapa lisa de tinta */
-    for (let i = 0; i < Math.round(L * A * 0.02); i++) {
-      const x = Math.random() * L, y = Math.random() * A;
-      const r = Math.random() * 2.2 + 0.4;
+    /* granulado: o gelo nao e uma chapa lisa de tinta */
+    const pontos = Math.round(TEX_L * h * 0.035);
+    for (let i = 0; i < pontos; i++) {
       tctx.fillStyle = Math.random() < 0.5
-        ? 'rgba(255,255,255,.55)' : 'rgba(176,200,230,.45)';
+        ? 'rgba(255,255,255,.5)' : 'rgba(176,200,230,.4)';
       tctx.beginPath();
-      tctx.arc(x, y, r, 0, Math.PI * 2);
+      tctx.arc(Math.random() * TEX_L, Math.random() * h, Math.random() * 1.6 + 0.35, 0, Math.PI * 2);
       tctx.fill();
     }
   }
@@ -158,8 +181,8 @@ export function iniciarVidro(quadro, opcoes = {}) {
   function embacar(x, y, raio, forca) {
     const g = ctx.createRadialGradient(x, y, 0, x, y, raio);
     g.addColorStop(0, `rgba(236,245,255,${forca})`);
-    g.addColorStop(0.6, `rgba(224,238,255,${forca * 0.7})`);
-    g.addColorStop(1, 'rgba(224,238,255,0)');
+    g.addColorStop(0.6, `rgba(222,237,255,${forca * 0.7})`);
+    g.addColorStop(1, 'rgba(222,237,255,0)');
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(x, y, raio, 0, Math.PI * 2);
@@ -169,28 +192,26 @@ export function iniciarVidro(quadro, opcoes = {}) {
   /* o gelo voltando: a textura inteira de novo, bem fraquinha */
   function rebater(alfa) {
     ctx.globalAlpha = alfa;
-    ctx.drawImage(textura, 0, 0);
+    ctx.drawImage(textura, 0, 0, L, A);
     ctx.globalAlpha = 1;
   }
 
-  /* ---------------- a cena ---------------- */
+  /* ---------------- onde cabe a palavra ----------------
 
-  /* Onde cabe a palavra. Em 4 letras numa janela larga, a escrita
-     ocupa pouco mais da metade e fica na metade de baixo, que e onde
-     a mao alcança num vidro de verdade. */
+     Na tela inteira a palavra nao pode ser medida so pela altura: num
+     celular em pe ela sairia pelos dois lados. O menor dos dois
+     limites manda. */
   function caixaDaPalavra() {
-    const alt = A * 0.3;
+    const alt = Math.min(A * 0.22, L * 0.135);
     const larg = alt * 0.78;
     const vao = larg * 0.26;
     const total = larg * 4 + vao * 3;
-    return { x0: (L - total) / 2, y0: A * 0.46, larg, alt, vao };
+    /* no celular a tela e alta e estreita: no meio exato a palavra cai
+       em cima dos dois botoes. Sobe um pouco e fica sobre o texto. */
+    const meio = L < 760 ? 0.42 : 0.52;
+    return { x0: (L - total) / 2, y0: A * meio - alt * 0.5, larg, alt, vao, total };
   }
 
-  const PALAVRA = ['J', 'R', 'P', 'V'];
-
-  /* o traçado inteiro, achatado numa lista so, com o comprimento de
-     cada pedaço — e assim que o dedo anda no mesmo ritmo do começo
-     ao fim, em vez de correr nas letras de traço curto */
   function montarRoteiro() {
     const cx = caixaDaPalavra();
     const partes = [];
@@ -201,40 +222,43 @@ export function iniciarVidro(quadro, opcoes = {}) {
         partes.push({ pts, comp: comprimento(pts) });
       }
     });
-    const total = partes.reduce((s, p) => s + p.comp, 0);
-    return { partes, total };
+    return { partes, total: partes.reduce((s, p) => s + p.comp, 0) };
   }
 
   let roteiro = montarRoteiro();
 
-  /* Os tempos da cena, em segundos. A ordem e a que o Jean descreveu:
-     o bafo, a pausa de quem olha o que fez, a escrita, o orgulho, e o
-     gelo tomando tudo de volta. */
-  const T_ESPERA  = 1.2;
-  const T_BAFO    = 1.5;
-  const T_PAUSA   = 0.5;
-  const T_ESCRITA = 2.6;
-  const T_ORGULHO = 3.2;
-  const T_VOLTA   = 5.5;
-  const T_FIM     = T_ESPERA + T_BAFO + T_PAUSA + T_ESCRITA + T_ORGULHO + T_VOLTA;
+  function pontoDaPalavra(f) {
+    let alvo = roteiro.total * Math.max(0, Math.min(1, f));
+    for (const parte of roteiro.partes) {
+      if (alvo <= parte.comp) return noTraco(parte.pts, parte.comp ? alvo / parte.comp : 0);
+      alvo -= parte.comp;
+    }
+    return null;
+  }
+
+  /* ---------------- estado ---------------- */
 
   let t = 0;
-  let escrito = 0;          /* quanto da palavra ja saiu, de 0 a 1 */
+  let escrito = 0;
   let rodando = false;
   let ultimo = 0;
   let aVista = false;
-  let proxima = 0;          /* espera entre uma passada e outra */
+  let quadros = 0;
+  let proxima = 6;
 
   function zerar() {
     t = 0;
     escrito = 0;
+    quadros = 0;
     ctx.clearRect(0, 0, L, A);
-    rebater(0.55);          /* comeca com o vidro so meio embaçado */
+    rebater(0.42);
   }
 
   function medir() {
-    const r = quadro.getBoundingClientRect();
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = hospede.getBoundingClientRect();
+    /* 1,5x e o teto: numa tela inteira, 2x e quase o dobro de pixels
+       para desenhar um borrao que ninguem examina de perto */
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
     L = Math.max(1, Math.round(r.width));
     A = Math.max(1, Math.round(r.height));
     tela.width = Math.round(L * dpr);
@@ -249,51 +273,40 @@ export function iniciarVidro(quadro, opcoes = {}) {
 
   function passo(dt) {
     t += dt;
+    quadros++;
 
-    /* 1. o bafo: duas lufadas, a segunda mais larga */
+    /* 1. o bafo, abrindo do centro */
     if (t > T_ESPERA && t < T_ESPERA + T_BAFO) {
       const k = (t - T_ESPERA) / T_BAFO;
       const cx = caixaDaPalavra();
-      const alvoX = cx.x0 + (cx.larg * 4 + cx.vao * 3) / 2;
-      const alvoY = cx.y0 + cx.alt * 0.5;
-      const raio = (Math.min(L, A) * 0.42) * (0.45 + k * 0.85);
-      embacar(alvoX, alvoY, raio, 0.055 * (1 - k * 0.3) * (dt * 60));
+      const raio = Math.max(cx.total * 0.62, Math.min(L, A) * 0.34) * (0.5 + k * 0.8);
+      embacar(L / 2, cx.y0 + cx.alt * 0.5, raio, 0.032 * (1 - k * 0.3) * (dt * 60));
     }
 
     /* 2. o dedo escrevendo */
     const t0 = T_ESPERA + T_BAFO + T_PAUSA;
     if (t > t0 && escrito < 1) {
       const alvo = Math.min(1, (t - t0) / T_ESCRITA);
-      /* anda do ponto anterior ate o novo, em passos pequenos: pular
+      /* anda do ponto anterior ate o novo em passos pequenos: pular
          direto deixaria buracos entre um quadro e outro */
       const passos = Math.max(1, Math.ceil((alvo - escrito) * roteiro.total / 2));
+      const raio = Math.max(7, caixaDaPalavra().alt * 0.12);
       for (let i = 1; i <= passos; i++) {
-        const f = escrito + (alvo - escrito) * (i / passos);
-        const p = pontoDaPalavra(f);
-        if (p) limpar(p[0], p[1], Math.max(6, A * 0.036), 0.98);
+        const p = pontoDaPalavra(escrito + (alvo - escrito) * (i / passos));
+        if (p) limpar(p[0], p[1], raio, 0.98);
       }
       escrito = alvo;
     }
 
-    /* 3. o gelo voltando e tomando as letras */
-    const tv = T_FIM - T_VOLTA;
-    if (t > tv) rebater(0.0065 * (dt * 60));
+    /* 3. o gelo voltando e tomando as letras.
+       A cada terceiro quadro, com o triplo da forca: o olho nao ve a
+       diferenca e o celular agradece. */
+    if (t > T_FIM - T_VOLTA && quadros % 3 === 0) rebater(0.019);
 
     if (t > T_FIM) {
-      rodando = false;
-      camada.classList.remove('vidro--esta');
-      proxima = 28 + Math.random() * 42;
+      parar();
+      proxima = 110 + Math.random() * 70;
     }
-  }
-
-  /* Onde esta o dedo a uma fracao f da palavra inteira. */
-  function pontoDaPalavra(f) {
-    let alvo = roteiro.total * Math.max(0, Math.min(1, f));
-    for (const parte of roteiro.partes) {
-      if (alvo <= parte.comp) return noTraco(parte.pts, parte.comp ? alvo / parte.comp : 0);
-      alvo -= parte.comp;
-    }
-    return null;
   }
 
   /* ---------------- o laço ---------------- */
@@ -306,8 +319,13 @@ export function iniciarVidro(quadro, opcoes = {}) {
     requestAnimationFrame(laco);
   }
 
+  function parar() {
+    rodando = false;
+    camada.classList.remove('vidro--esta');
+  }
+
   function abrir() {
-    if (rodando || reduzido) return;
+    if (rodando) return;
     rodando = true;
     zerar();
     camada.classList.add('vidro--esta');
@@ -315,56 +333,57 @@ export function iniciarVidro(quadro, opcoes = {}) {
     requestAnimationFrame(laco);
   }
 
-  /* o relogio entre uma passada e outra, fora do rAF para nao gastar
-     quadro nenhum enquanto a janela esta parada */
-  proxima = 4;
+  /* o relogio entre uma passada e outra fica fora do rAF: enquanto a
+     janela esta parada, nao se gasta um quadro sequer */
   const tique = setInterval(() => {
-    if (!aVista || document.hidden || rodando || reduzido) return;
+    if (!aVista || document.hidden || rodando) return;
     proxima -= 1;
     if (proxima <= 0) abrir();
   }, 1000);
 
-  /* ---------------- a mao da pessoa ---------------- */
+  /* ---------------- a mao da pessoa ----------------
 
-  const posicao = e => {
+     Lido na janela e nao na camada: a camada e pointer-events: none,
+     entao o botao de cotacao continua clicavel com a tela embaçada.
+     Quem passa o dedo por cima limpa o vidro de verdade. */
+  function passar(e) {
+    if (!rodando) return;
     const r = tela.getBoundingClientRect();
-    const p = e.touches ? e.touches[0] : e;
-    return [p.clientX - r.left, p.clientY - r.top];
-  };
-  const passar = e => {
-    if (reduzido) return;
-    const [x, y] = posicao(e);
+    const x = e.clientX - r.left, y = e.clientY - r.top;
     if (x < 0 || y < 0 || x > L || y > A) return;
-    if (!camada.classList.contains('vidro--esta')) return;
-    limpar(x, y, Math.max(14, A * 0.1), 0.5);
-
-  };
-  camada.addEventListener('pointermove', passar, { passive: true });
+    limpar(x, y, Math.max(26, Math.min(L, A) * 0.07), 0.45);
+  }
+  window.addEventListener('pointermove', passar, { passive: true });
 
   /* ---------------- quando rodar ---------------- */
 
   const olho = new IntersectionObserver(([e]) => {
     aVista = e.isIntersecting;
-    if (!aVista && rodando) { rodando = false; camada.classList.remove('vidro--esta'); }
-  }, { threshold: 0.3 });
-  olho.observe(quadro);
+    if (!aVista && rodando) parar();
+  }, { threshold: 0.25 });
+  olho.observe(hospede);
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { rodando = false; camada.classList.remove('vidro--esta'); }
+    if (document.hidden) parar();
     else ultimo = performance.now();
   });
 
   let redimensiona;
   window.addEventListener('resize', () => {
     clearTimeout(redimensiona);
-    redimensiona = setTimeout(medir, 180);
+    redimensiona = setTimeout(medir, 200);
   });
 
   medir();
-  if (reduzido) camada.remove();
 
   return {
     abrir,
-    desligar() { rodando = false; clearInterval(tique); olho.disconnect(); camada.remove(); },
+    desligar() {
+      parar();
+      clearInterval(tique);
+      olho.disconnect();
+      window.removeEventListener('pointermove', passar);
+      camada.remove();
+    },
   };
 }
