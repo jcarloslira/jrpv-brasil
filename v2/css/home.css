@@ -196,100 +196,49 @@
   .numeros__grade { grid-template-columns: 1fr; gap: 2rem; }
 }
 
-/* ========================================================== O IMPREVISTO
-   A seção fixa onde o acidente se desfaz conforme a página rola.
-   ====================================================================== */
+/* ============================================ COMO FUNCIONA (passos)
+   Entrou no lugar da secao do imprevisto, que era foto de colisao.
+   ==================================================================== */
 
-.imprevisto { background: var(--azul-noite); color: #fff; position: relative; }
+.passos {
+  list-style: none; margin: 2.6rem 0 0; padding: 0;
+  display: grid; gap: 1.1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  counter-reset: passo;
+}
 
-.imprevisto__palco {
+.passo {
   position: relative;
-  height: 100svh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  background: var(--papel);
+  border: 1px solid var(--neve-2);
+  border-radius: var(--raio);
+  padding: 1.6rem 1.4rem 1.5rem;
+  transition: transform .4s var(--mola), box-shadow .4s ease, border-color .4s ease;
+}
+.passo:hover {
+  transform: translateY(-2px);
+  border-color: var(--azul-200);
+  box-shadow: 0 10px 30px -18px rgba(0, 82, 204, .45);
 }
 
-.imprevisto__quadro {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  /* fica cinza-azulado no impacto e ganha cor quando se desfaz */
-  will-change: filter, transform;
+/* o numero e o fio que liga um passo ao outro */
+.passo__n {
+  display: grid; place-items: center;
+  width: 2rem; height: 2rem; margin-bottom: .9rem;
+  border-radius: 999px;
+  background: var(--azul-50); color: var(--azul);
+  font-weight: 800; font-size: .9rem;
+}
+.passo + .passo .passo__n::before {
+  content: ""; position: absolute; top: 2.6rem; right: 100%;
+  width: 1.1rem; height: 1px; background: var(--neve-2);
 }
 
-/* A filmagem e clara (carro prateado ao sol): sem uma cortina forte no
-   meio do quadro, o titulo branco some em cima da lataria. Sao duas
-   camadas — uma poca escura atras do texto e o degrade de topo e base. */
-.imprevisto__sombra {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background:
-    radial-gradient(ellipse 72% 48% at 50% 50%,
-      rgba(0, 16, 41, .76) 0%,
-      rgba(0, 16, 41, .6) 45%,
-      rgba(0, 16, 41, .15) 78%,
-      transparent 100%),
-    linear-gradient(to top,
-      rgba(0, 20, 51, .96) 0%,
-      rgba(0, 20, 51, .44) 34%,
-      rgba(0, 20, 51, .3) 58%,
-      rgba(0, 20, 51, .84) 100%);
-}
+.passo h3 { font-size: 1.05rem; letter-spacing: -0.01em; margin: 0 0 .4rem; }
+.passo p { color: var(--cinza); font-size: .92rem; line-height: 1.55; margin: 0; }
 
-.imprevisto__texto {
-  position: relative; z-index: 3;
-  text-align: center;
-  width: min(100% - 2.5rem, 880px);
-}
-
-.imprevisto__passo {
-  position: absolute; left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  opacity: 0;
-}
-.imprevisto__passo[data-ativo] { opacity: 1; }
-
-.imprevisto__passo h2 {
-  font-size: clamp(2.2rem, 6.5vw, 5.2rem);
-  letter-spacing: -0.05em;
-  line-height: .95;
-  text-shadow: 0 2px 10px rgba(0,0,0,.6), 0 12px 54px rgba(0, 0, 0, .85);
-}
-.imprevisto__passo p {
-  font-size: clamp(1rem, 1.7vw, 1.3rem);
-  color: rgba(255, 255, 255, .88);
-  max-width: 46ch; margin: 1.1rem auto 0;
-  text-shadow: 0 2px 8px rgba(0,0,0,.75), 0 6px 28px rgba(0, 0, 0, .9);
-}
-.imprevisto__passo .alerta { color: var(--alerta); }
-.imprevisto__passo .ok { color: #4fdc9a; }
-
-/* a barra de progresso do momento */
-.imprevisto__barra {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
-  height: 3px; background: rgba(255, 255, 255, .1);
-}
-.imprevisto__barra i {
-  display: block; height: 100%; width: 0%;
-  background: linear-gradient(90deg, var(--alerta), var(--ambar), #4fdc9a);
-  transition: width .1s linear;
-}
-
-/* o aviso de rolar, só no começo */
-.imprevisto__dica {
-  position: absolute; left: 50%; bottom: 2.6rem; z-index: 5;
-  transform: translateX(-50%);
-  font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
-  color: rgba(255, 255, 255, .5);
-  display: flex; align-items: center; gap: .6rem;
-  transition: opacity .4s;
-}
-.imprevisto__dica svg { width: 15px; height: 15px; animation: dedo 1.8s ease-in-out infinite; }
-@keyframes dedo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-
-/* fallback: sem JS ou sem quadros, mostra a foto parada */
-.imprevisto__estatico { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 980px) { .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .passos { grid-template-columns: 1fr; } }
 
 /* ================================================================= MAPA */
 
@@ -455,28 +404,53 @@
 .jogo__fim[hidden] { display: none; }
 
 /* ---------- convite ---------- */
+/* O convite nao pode escurecer a cena: a rua, a sede e as historias que
+   acontecem nela sao o heroi, e ficavam atras de um veu azul de 62%.
+   Agora so uma sombra fraca no pe do quadro, para o texto da dica ter
+   onde se apoiar. */
 .jogo__convite {
   position: absolute; inset: 0; z-index: 4;
   display: grid; place-content: center; gap: .6rem; justify-items: center;
-  background: radial-gradient(ellipse at center, rgba(0, 20, 51, .34), rgba(0, 20, 51, .62));
+  background: linear-gradient(to top, rgba(0, 20, 51, .34) 0%, rgba(0, 20, 51, .08) 28%, transparent 55%);
   transition: opacity .4s var(--saida);
 }
 .jogo--ativo .jogo__convite { opacity: 0; pointer-events: none; }
 
+/* Vidro, nao botao solido: da para ver a rua passando atraves dele.
+   Fica discreto parado e ganha corpo quando a pessoa chega perto —
+   convida sem tapar a cena. */
 .jogo__botao {
   display: inline-flex; align-items: center; gap: .5rem;
   padding: .72rem 1.4rem;
-  border: 0; border-radius: 100px;
-  background: #fff; color: var(--azul);
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, .13);
+  color: #fff;
   font: 700 .95rem/1 var(--fonte);
   cursor: pointer;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6);
-  transition: transform .3s var(--mola), box-shadow .3s var(--saida);
+  opacity: .78;
+  backdrop-filter: blur(6px) saturate(140%);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  box-shadow: 0 8px 26px -14px rgba(0, 0, 0, .55);
+  text-shadow: 0 1px 6px rgba(0, 20, 51, .75);
+  transition: transform .3s var(--mola), opacity .3s var(--saida),
+              background-color .3s var(--saida), box-shadow .3s var(--saida);
 }
 .jogo__botao svg { width: 18px; height: 18px; }
-.jogo__botao:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .7); }
+.jogo__botao:hover {
+  transform: translateY(-2px) scale(1.03);
+  opacity: 1;
+  background: rgba(255, 255, 255, .26);
+  box-shadow: 0 16px 38px -14px rgba(0, 0, 0, .7);
+}
 .jogo__botao:active { transform: translateY(0) scale(.98); }
-.jogo__botao:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 3px; }
+.jogo__botao:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 3px; opacity: 1; }
+
+/* Sem backdrop-filter (Firefox antigo, alguns Android) o botao vira um
+   retangulo quase invisivel. Ali ele ganha um fundo um pouco mais firme. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .jogo__botao { background: rgba(0, 20, 51, .42); opacity: .88; }
+}
 
 /* A dica mora no rodape do quadro, nao no meio: centralizada ela caia
    em cima do carro e das faixas da pista. */
