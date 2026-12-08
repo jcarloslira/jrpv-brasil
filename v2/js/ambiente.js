@@ -304,8 +304,11 @@ export function criarAmbiente(ctx, L, A, CORES) {
         }
       }
 
-      /* levanta o carro do associado para a prancha e parte */
-      if (roteiro.carregou) {
+      /* levanta o carro do associado para a prancha e parte.
+         O guincho pode ja ter saido de cena (o diretor trocou de cena
+         no meio do carregamento): sem esta guarda o roteiro continuava
+         escrevendo num guincho que nao existe mais e quebrava o laco. */
+      if (roteiro.carregou && guincho && frente) {
         const k = limitar((tc - roteiro.tCarga) / 2.4, 0, 1);
         guincho.levantando = k;
         frente.naPrancha = true;

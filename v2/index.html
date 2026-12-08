@@ -120,21 +120,18 @@
       </div>
     </div>
 
-    <!-- JRPV Rush. A cidade em pixel art continua aqui — virou o cenario
-         que rola dos dois lados da rua. No meio, um carro desviando do
-         transito e escudos caindo: cada escudo e uma batida que a pessoa
-         sobrevive. Quando acaba o escudo e bate, o painel diz por que a
-         JRPV existe. O argumento deixa de ser lido e passa a ser sentido.
-         Sem JavaScript, cai no filme de antes: ninguem fica sem heroi. -->
+    <!-- A animacao original do cliente, de volta. O jogo em pixel que
+         estava aqui desenhava a sede da JRPV em retangulos, e nessa
+         traducao ela ficou irreconhecivel: quem conhece a fachada nao
+         achava a fachada. A animacao antiga acerta justamente esse
+         ponto — a sede dela e a sede. Os modulos jogo.js e ambiente.js
+         continuam no repositorio, fora da pagina: o trabalho esta ali
+         se um dia a sede for redesenhada a altura. -->
     <div class="hero__quadro" data-quadro>
-      <div class="jogo" data-jogo
-           role="group" aria-label="JRPV Rush: desvie do transito e junte escudos"></div>
-      <noscript>
-        <video autoplay loop muted playsinline
-               poster="/v2/img/logo.png" aria-hidden="true" tabindex="-1">
-          <source src="/assets/videos/animacao-hero.mp4" type="video/mp4">
-        </video>
-      </noscript>
+      <video class="hero__filme" autoplay loop muted playsinline
+             poster="/v2/img/logo.png" aria-hidden="true" tabindex="-1">
+        <source src="/assets/videos/animacao-hero.mp4" type="video/mp4">
+      </video>
     </div>
 
   </div>

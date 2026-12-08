@@ -299,30 +299,14 @@ function zapInteligente() {
 
 /* ------------------------------------------------------------- o jogo */
 
-/* O JRPV Rush so e baixado se existir o quadro na pagina — as paginas
-   internas nao pagam por ele. E e carregado depois da primeira pintura,
-   para nao disputar banda com o texto e os botoes do heroi, que sao o
-   que a pessoa precisa ver primeiro. */
-function heroiJogavel() {
-  const alvo = document.querySelector('[data-jogo]');
-  if (!alvo) return;
+/* O JRPV Rush saiu da pagina. Ele funcionava, mas desenhava a sede da
+   JRPV em retangulos, e nessa traducao a fachada ficava irreconhecivel
+   — que e exatamente o que a animacao original acerta. O heroi voltou
+   a ser o filme do cliente.
 
-  const carregar = () => {
-    import('./jogo.js')
-      .then(m => m.iniciarJogo(alvo, { reduzido }))
-      .catch(() => {
-        /* se o modulo nao vier, o heroi nao pode ficar num buraco preto:
-           volta o filme da cidade, que e o que havia antes. */
-        alvo.outerHTML =
-          '<video autoplay loop muted playsinline poster="/v2/img/logo.png" ' +
-          'aria-hidden="true" tabindex="-1">' +
-          '<source src="/assets/videos/animacao-hero.mp4" type="video/mp4"></video>';
-      });
-  };
-
-  if ('requestIdleCallback' in window) requestIdleCallback(carregar, { timeout: 1200 });
-  else setTimeout(carregar, 300);
-}
+   jogo.js e ambiente.js continuam no repositorio, sem ninguem
+   importando: nada se perdeu, e voltar e so chamar iniciarJogo() num
+   [data-jogo] de novo. */
 
 /* --------------------------------------------------------------- natal */
 
@@ -357,7 +341,6 @@ function iniciar() {
   mapaVivo();
   paralaxe();
   quadroVivo();
-  heroiJogavel();
   zapInteligente();
   camadaDeNatal();
 
