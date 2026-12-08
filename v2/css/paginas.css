@@ -425,30 +425,8 @@
 .escuro .tempo__item p { color: rgba(255, 255, 255, .68); }
 @media (max-width: 620px) { .tempo__item { grid-template-columns: 1fr; gap: .5rem; } }
 
-/* perguntas */
-.perguntas { display: grid; margin-top: 2.5rem; }
-.pergunta { border-top: 1px solid var(--neve-2); }
-.pergunta:last-child { border-bottom: 1px solid var(--neve-2); }
-.pergunta summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-  padding: 1.35rem 0; cursor: pointer; list-style: none;
-  font-family: var(--fonte-display); font-weight: 700;
-  font-size: clamp(1.02rem, 1.6vw, 1.2rem); letter-spacing: -0.03em;
-  transition: color .3s;
-}
-.pergunta summary::-webkit-details-marker { display: none; }
-.pergunta summary:hover { color: var(--azul); }
-.pergunta summary::after {
-  content: ""; width: 13px; height: 13px; flex: none;
-  background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1v10M1 6h10' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1v10M1 6h10' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  transition: transform .45s var(--mola);
-}
-.pergunta[open] summary::after { transform: rotate(135deg); }
-.pergunta__corpo { padding-bottom: 1.5rem; color: var(--cinza); max-width: 70ch; line-height: 1.65; }
-.pergunta[open] .pergunta__corpo { animation: respEntra .45s var(--mola); }
-@keyframes respEntra { from { opacity: 0; transform: translateY(-8px); } }
+/* As perguntas moraram aqui. Foram para o site.css porque a home
+   tambem usa o componente e nao carrega este arquivo. */
 
 /* cartões de contato */
 .contatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 2.8rem; }

@@ -33,7 +33,7 @@
   align-items: center;
 }
 
-/* --- o selo SUSEP --- */
+/* --- o selo do heroi --- */
 .selo {
   display: inline-flex; align-items: center; gap: .6rem;
   padding: .4rem .95rem .4rem .45rem;
@@ -536,4 +536,78 @@
   .jogo__fim-texto { font-size: .82rem; }
   .jogo__fim-acoes { width: 100%; }
   .jogo__fim-acoes .btn { flex: 1 1 10rem; justify-content: center; }
+}
+
+
+/* ============================================================
+   CLUBE DE BENEFICIOS — a prateleira que anda
+   Referencia: @liveairprod (DggOLN2xLrD), o carrossel que gira.
+   Aqui sem 3D: uma fita que anda sozinha e para quando o dedo ou o
+   mouse encosta, para a pessoa conseguir ler o parceiro.
+   ============================================================ */
+.prateleira {
+  position: relative;
+  margin-top: 2.8rem;
+  overflow: hidden;
+  /* as pontas somem no fundo em vez de cortar o cartao na faca */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.prateleira__fita {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: desfila 56s linear infinite;
+}
+.prateleira:hover .prateleira__fita,
+.prateleira:focus-within .prateleira__fita { animation-play-state: paused; }
+
+@keyframes desfila {
+  /* a lista esta duplicada: andar metade da fita volta ao inicio exato */
+  to { transform: translateX(-50%); }
+}
+
+.parceiro {
+  flex: 0 0 236px;
+  display: flex; flex-direction: column; gap: .45rem;
+  padding: 1.1rem 1.15rem;
+  background: var(--papel);
+  border: 1px solid var(--neve-2);
+  border-radius: var(--raio-lg);
+  box-shadow: 0 1px 3px rgba(17, 24, 39, .06);
+  transition: transform .4s var(--mola), box-shadow .4s var(--mola), border-color .3s;
+}
+.parceiro:hover {
+  transform: translateY(-4px);
+  border-color: var(--azul-200);
+  box-shadow: 0 20px 35px -18px rgba(0, 82, 204, .32);
+}
+.parceiro__ramo {
+  align-self: flex-start;
+  padding: .22rem .5rem;
+  border-radius: 100px;
+  background: var(--azul-50); color: var(--azul-700);
+  font-size: .64rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+}
+.parceiro__nome { font-size: 1rem; font-weight: 700; letter-spacing: -.02em; color: var(--tinta); }
+.parceiro__desc {
+  font-size: .82rem; line-height: 1.5; color: var(--cinza);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.parceiro__cidade {
+  margin-top: auto; padding-top: .3rem;
+  font-size: .75rem; color: var(--cinza);
+}
+
+.clube__fecho { margin-top: 2.6rem; text-align: center; }
+
+/* Quem pediu menos movimento recebe uma prateleira que nao anda
+   sozinha: vira uma lista que a pessoa arrasta. */
+@media (prefers-reduced-motion: reduce) {
+  .prateleira { overflow-x: auto; }
+  .prateleira__fita { animation: none; }
+}
+@media (max-width: 620px) {
+  .parceiro { flex-basis: 200px; }
+  .prateleira__fita { animation-duration: 42s; }
 }
