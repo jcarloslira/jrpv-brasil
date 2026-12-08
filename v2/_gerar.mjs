@@ -74,7 +74,6 @@ const rodape = () => `
         </a>
         <p class="rodape__lede">
           Associação de socorro mútuo fundada em 2019, em Itabaiana, Sergipe.
-          Cadastrada na SUSEP.
         </p>
       </div>
       <div>
@@ -375,7 +374,7 @@ ${capa('Cotação', 'Quanto custa proteger<br>o seu veículo?', 'Três passos, d
         <ul class="lado__lista">
           <li><span><b>30 mil associados</b> em 210 municípios de três estados.</span></li>
           <li><span><b>R$ 30 milhões</b> já devolvidos a quem precisou.</span></li>
-          <li><span>Associação <b>cadastrada na SUSEP</b>, desde 2019 na estrada.</span></li>
+          <li><span>Associação <b>sem fins lucrativos</b>, desde 2019 na estrada.</span></li>
         </ul>
       </div>
     </aside>
@@ -614,7 +613,7 @@ ${capa('Serviços', 'Tudo o que você precisa<br>para rodar tranquilo.', 'Cobert
     <div class="perguntas">
       <details class="pergunta">
         <summary>Proteção veicular é a mesma coisa que seguro?</summary>
-        <div class="pergunta__corpo">Não. A JRPV é uma associação de socorro mútuo: os associados dividem entre si o custo dos prejuízos, em vez de pagar um prêmio a uma seguradora. É outro modelo, regulado pela Lei Complementar 213/2025, e a JRPV é cadastrada na SUSEP.</div>
+        <div class="pergunta__corpo">Não. A JRPV é uma associação de socorro mútuo: os associados dividem entre si o custo dos prejuízos, em vez de pagar um prêmio a uma seguradora. É outro modelo, hoje regulado pela Lei Complementar 213/2025.</div>
       </details>
       <details class="pergunta">
         <summary>Tem análise de perfil como no seguro?</summary>
